@@ -1,11 +1,31 @@
 {
-  "buildCommand": "npm --prefix server install && npm --prefix client install && npm --prefix client run build",
-  "outputDirectory": "client/dist",
-  "framework": "vite",
+  "services": {
+    "frontend": {
+      "root": "client",
+      "framework": "vite",
+      "buildCommand": "npm install && npm run build",
+      "outputDirectory": "dist"
+    },
+    "briefready-api": {
+      "root": "server",
+      "entrypoint": "src/app.js",
+      "buildCommand": "npm install"
+    }
+  },
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api/index.js"
+      "destination": {
+        "type": "service",
+        "service": "briefready-api"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "type": "service",
+        "service": "frontend"
+      }
     }
   ]
 }

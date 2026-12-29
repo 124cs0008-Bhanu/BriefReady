@@ -187,3 +187,5 @@ export function createApp({ llmClient = callGeminiApi, enableRateLimit = true } 
 
   return app;
 }
+
+export default createApp();

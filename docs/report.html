@@ -170,7 +170,7 @@
       <div><div class="meta-label">Team</div><div class="meta-val">Team Sloggers</div></div>
       <div><div class="meta-label">Participant</div><div class="meta-val">Bhanu Prakash Patnam</div></div>
       <div><div class="meta-label">Institution</div><div class="meta-val">IIITDM Kurnool</div></div>
-      <div><div class="meta-label">Submission Stage</div><div class="meta-val">Round 2 — Working MVP &amp; Test Suite</div></div>
+      <div><div class="meta-label">Submission Stage</div><div class="meta-val">Round 2 — Live Deployed MVP</div></div>
       <div><div class="meta-label">Build Date</div><div class="meta-val">28 December 2026</div></div>
       <div><div class="meta-label">Status Legend</div><div class="meta-val">Implemented · Tested · Planned (Round 3)</div></div>
     </div>
@@ -312,7 +312,7 @@
 <ul>
   <li><strong>API Key Protection:</strong> <code>GEMINI_API_KEY</code> is read exclusively on the server via environment variables; never bundled into Vite.</li>
   <li><strong>Input &amp; Output Safety:</strong> 16KB body limit, 5,000-char request cap, IP rate limiting, restricted CORS, and plain-text React rendering (no raw HTML injection).</li>
-  <li><strong>Deployment Configs:</strong> <code>vercel.json</code> (frontend) and <code>render.yaml</code> (backend) are included. Public URLs are pending live deployment with a configured <code>GEMINI_API_KEY</code>.</li>
+  <li><strong>Deployment:</strong> Deployed full-stack (React/Vite frontend + Express serverless API) to Vercel at <code>https://briefready-beige-six.vercel.app</code> with health endpoint <code>https://briefready-beige-six.vercel.app/api/health</code>.</li>
 </ul>
 
 <h2>12. Round 1 vs. Round 2 Comparison &amp; Known Limitations</h2>
@@ -345,8 +345,10 @@
   runtime, BriefReady uses Google Gemini API strictly as a structured extraction adapter.
 </p>
 <p>
-  <strong>Repository &amp; Deployment:</strong> Local Git repository initialized at <code>/Users/patnambhanuprakash/Desktop/Hack</code>;
-  <code>vercel.json</code> and <code>render.yaml</code> ready for cloud deployment.
+  <strong>Repository &amp; Deployment Links:</strong><br />
+  GitHub Repository: <a href="https://github.com/124cs0008-Bhanu/BriefReady">https://github.com/124cs0008-Bhanu/BriefReady</a><br />
+  Public Deployed App: <a href="https://briefready-beige-six.vercel.app">https://briefready-beige-six.vercel.app</a><br />
+  Backend Health Check: <a href="https://briefready-beige-six.vercel.app/api/health">https://briefready-beige-six.vercel.app/api/health</a>
 </p>
 
 <h2>15. Conclusion &amp; References</h2>
