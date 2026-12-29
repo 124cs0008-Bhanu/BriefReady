@@ -15,17 +15,17 @@ import {
 const CONFIG = {
   Confirmed: {
     icon: CheckCircle2,
-    classes: 'bg-[#34D399]/10 text-[#34D399] border-[#34D399]/30',
+    classes: 'bg-[#10B981]/10 text-[#10B981] border-[#10B981]/30',
     label: 'Confirmed',
   },
   Unclear: {
     icon: AlertTriangle,
-    classes: 'bg-[#FBBF24]/10 text-[#FBBF24] border-[#FBBF24]/30',
+    classes: 'bg-[#F59E0B]/10 text-[#F59E0B] border-[#F59E0B]/30',
     label: 'Unclear',
   },
   Missing: {
     icon: HelpCircle,
-    classes: 'bg-[#C084FC]/10 text-[#C084FC] border-[#C084FC]/30',
+    classes: 'bg-[#FB7185]/10 text-[#FB7185] border-[#FB7185]/30',
     label: 'Missing',
   },
   'Needs review': {
@@ -35,7 +35,7 @@ const CONFIG = {
   },
   verified: {
     icon: ShieldCheck,
-    classes: 'bg-[#22D3EE]/10 text-[#22D3EE] border-[#22D3EE]/30',
+    classes: 'bg-[#14B8A6]/10 text-[#2DD4BF] border-[#14B8A6]/30',
     label: 'Evidence verified',
   },
   unverified: {
@@ -45,17 +45,17 @@ const CONFIG = {
   },
   extracted_from_client: {
     icon: ShieldCheck,
-    classes: 'bg-[#1B2740] text-[#A1AFC4] border-[#293650]',
+    classes: 'bg-[#1C1C22] text-[#A1A1AA] border-[#27272A]',
     label: 'Extracted from client',
   },
   suggested_by_ai: {
     icon: Sparkles,
-    classes: 'bg-[#7C3AED]/15 text-[#C084FC] border-[#7C3AED]/40',
+    classes: 'bg-[#F59E0B]/12 text-[#FBBF24] border-[#F59E0B]/35',
     label: 'Suggested by AI',
   },
   added_by_user: {
     icon: UserPlus,
-    classes: 'bg-[#2563EB]/15 text-[#60A5FA] border-[#3B82F6]/35',
+    classes: 'bg-[#38BDF8]/12 text-[#38BDF8] border-[#38BDF8]/35',
     label: 'Added by user',
   },
   exclusion: {
@@ -65,17 +65,17 @@ const CONFIG = {
   },
   HIGH: {
     icon: ArrowUpCircle,
-    classes: 'bg-rose-500/15 text-rose-300 border-rose-400/35',
+    classes: 'bg-[#FB7185]/15 text-[#FB7185] border-[#FB7185]/35',
     label: 'HIGH',
   },
   MEDIUM: {
     icon: MinusCircle,
-    classes: 'bg-[#FBBF24]/10 text-[#FBBF24] border-[#FBBF24]/30',
+    classes: 'bg-[#F59E0B]/10 text-[#F59E0B] border-[#F59E0B]/30',
     label: 'MEDIUM',
   },
   LOW: {
     icon: ArrowDownCircle,
-    classes: 'bg-[#1B2740] text-[#A1AFC4] border-[#293650]',
+    classes: 'bg-[#1C1C22] text-[#A1A1AA] border-[#27272A]',
     label: 'LOW',
   },
 };
@@ -83,7 +83,7 @@ const CONFIG = {
 export function StatusBadge({ type, className = '' }) {
   const item = CONFIG[type] || {
     icon: HelpCircle,
-    classes: 'bg-[#1B2740] text-[#A1AFC4] border-[#293650]',
+    classes: 'bg-[#1C1C22] text-[#A1A1AA] border-[#27272A]',
     label: type,
   };
   const Icon = item.icon;

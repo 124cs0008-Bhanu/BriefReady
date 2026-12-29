@@ -56,28 +56,28 @@ const SCOPE_CARDS = [
     title: 'Confirmed',
     desc: 'Explicitly committed in the client’s message with verbatim verified source wording.',
     icon: CheckCircle2,
-    accent: 'text-[#34D399]',
-    border: 'border-[#34D399]/25 hover:border-[#34D399]/60',
-    tint: 'bg-[#34D399]/10',
-    badge: 'bg-[#34D399]/15 text-[#34D399] border-[#34D399]/30',
+    accent: 'text-[#10B981]',
+    border: 'border-[#10B981]/25 hover:border-[#10B981]/60',
+    tint: 'bg-[#10B981]/10',
+    badge: 'bg-[#10B981]/15 text-[#10B981] border-[#10B981]/30',
   },
   {
     title: 'Unclear',
     desc: 'Hedged, contradictory, or subjective terms (e.g. “modern”, “quickly”) needing clarity.',
     icon: AlertTriangle,
-    accent: 'text-[#FBBF24]',
-    border: 'border-[#FBBF24]/25 hover:border-[#FBBF24]/60',
-    tint: 'bg-[#FBBF24]/10',
-    badge: 'bg-[#FBBF24]/15 text-[#FBBF24] border-[#FBBF24]/30',
+    accent: 'text-[#F59E0B]',
+    border: 'border-[#F59E0B]/25 hover:border-[#F59E0B]/60',
+    tint: 'bg-[#F59E0B]/10',
+    badge: 'bg-[#F59E0B]/15 text-[#F59E0B] border-[#F59E0B]/30',
   },
   {
     title: 'Missing',
     desc: 'Critical project-specific decisions omitted by the client (deadlines, payments, assets).',
     icon: HelpCircle,
-    accent: 'text-[#C084FC]',
-    border: 'border-[#C084FC]/25 hover:border-[#C084FC]/60',
-    tint: 'bg-[#C084FC]/10',
-    badge: 'bg-[#C084FC]/15 text-[#C084FC] border-[#C084FC]/30',
+    accent: 'text-[#FB7185]',
+    border: 'border-[#FB7185]/25 hover:border-[#FB7185]/60',
+    tint: 'bg-[#FB7185]/10',
+    badge: 'bg-[#FB7185]/15 text-[#FB7185] border-[#FB7185]/30',
   },
 ];
 
@@ -270,33 +270,33 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#0B1020] text-[#F8FAFC] selection:bg-[#2563EB]/40 selection:text-white">
+      <div className="relative min-h-screen bg-[#09090B] text-[#FAFAFA] selection:bg-[#10B981]/40 selection:text-white">
         {/* Ambient Background Orbs & Subtle Dot Grid */}
         <div className="pointer-events-none fixed inset-0 overflow-hidden">
           <div className="bg-dot-grid absolute inset-0 opacity-60" />
-          <div className="animate-orb-slow absolute -top-28 -left-24 h-96 w-96 rounded-full bg-[#2563EB]/18 blur-[120px]" />
-          <div className="animate-orb-slower absolute top-20 right-[-80px] h-[420px] w-[420px] rounded-full bg-[#7C3AED]/16 blur-[130px]" />
-          <div className="animate-orb-slow absolute bottom-[-100px] left-1/3 h-80 w-80 rounded-full bg-[#22D3EE]/10 blur-[120px]" />
+          <div className="animate-orb-slow absolute -top-28 -left-24 h-96 w-96 rounded-full bg-[#10B981]/18 blur-[120px]" />
+          <div className="animate-orb-slower absolute top-20 right-[-80px] h-[420px] w-[420px] rounded-full bg-[#0D9488]/16 blur-[130px]" />
+          <div className="animate-orb-slow absolute bottom-[-100px] left-1/3 h-80 w-80 rounded-full bg-[#2DD4BF]/10 blur-[120px]" />
         </div>
 
         {/* Sticky Translucent Navbar */}
-        <header className="sticky top-0 z-30 border-b border-[#293650]/80 bg-[#0B1020]/75 backdrop-blur-xl">
+        <header className="sticky top-0 z-30 border-b border-[#27272A]/80 bg-[#09090B]/75 backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#7C3AED] font-display text-lg font-extrabold text-white shadow-md shadow-[#2563EB]/25">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#10B981] to-[#0D9488] font-display text-lg font-extrabold text-white shadow-md shadow-[#10B981]/25">
                 B
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-display text-lg font-extrabold tracking-tight text-[#F8FAFC]">
+                  <span className="font-display text-lg font-extrabold tracking-tight text-[#FAFAFA]">
                     BriefReady
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#22D3EE]/30 bg-[#22D3EE]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#22D3EE]">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#22D3EE]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2DD4BF]/30 bg-[#2DD4BF]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#2DD4BF]">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#2DD4BF]" />
                     AI Scope Intelligence
                   </span>
                 </div>
-                <p className="text-xs text-[#A1AFC4]">Extract requirements. Never invent them.</p>
+                <p className="text-xs text-[#A1A1AA]">Extract requirements. Never invent them.</p>
               </div>
             </div>
 
@@ -307,7 +307,7 @@ export default function App() {
                   onClick={() =>
                     copyWithToast(briefToMarkdown(brief, analysis), 'Complete Brief (Markdown)')
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] px-3.5 py-1.5 text-xs font-bold text-white shadow-md shadow-[#2563EB]/20 hover:brightness-110 transition"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#10B981] to-[#0D9488] px-3.5 py-1.5 text-xs font-bold text-white shadow-md shadow-[#10B981]/20 hover:brightness-110 transition"
                 >
                   <Copy className="h-3.5 w-3.5" />
                   Copy Complete Brief
@@ -317,15 +317,15 @@ export default function App() {
                   onClick={() =>
                     copyWithToast(questionsToText(analysis.clarificationQuestions), 'Client Questions')
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#293650] bg-[#151D33] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#22D3EE] transition"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#27272A] bg-[#141418] px-3 py-1.5 text-xs font-semibold text-[#FAFAFA] hover:border-[#2DD4BF] transition"
                 >
-                  <Copy className="h-3.5 w-3.5 text-[#C084FC]" />
+                  <Copy className="h-3.5 w-3.5 text-[#FB7185]" />
                   Copy Questions
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmClear(true)}
-                  className="inline-flex items-center gap-1 rounded-xl border border-[#293650] bg-[#111827] px-3 py-1.5 text-xs font-semibold text-[#A1AFC4] hover:border-rose-400/40 hover:text-rose-300 transition"
+                  className="inline-flex items-center gap-1 rounded-xl border border-[#27272A] bg-[#111114] px-3 py-1.5 text-xs font-semibold text-[#A1A1AA] hover:border-rose-400/40 hover:text-rose-300 transition"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Clear
@@ -343,9 +343,9 @@ export default function App() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               role="status"
-              className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-[#22D3EE]/40 bg-[#151D33] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] shadow-2xl shadow-black/50"
+              className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-[#2DD4BF]/40 bg-[#141418] px-4 py-2.5 text-xs font-semibold text-[#FAFAFA] shadow-2xl shadow-black/50"
             >
-              <Check className="h-4 w-4 text-[#34D399]" />
+              <Check className="h-4 w-4 text-[#10B981]" />
               Copied {copiedBanner} to clipboard
             </motion.div>
           )}
@@ -367,17 +367,17 @@ export default function App() {
                 initial={{ scale: 0.95, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.95, opacity: 0 }}
-                className="w-full max-w-md rounded-2xl border border-[#293650] bg-[#151D33] p-6 shadow-2xl"
+                className="w-full max-w-md rounded-2xl border border-[#27272A] bg-[#141418] p-6 shadow-2xl"
               >
-                <h3 className="font-display text-lg font-bold text-[#F8FAFC]">Clear Workspace?</h3>
-                <p className="mt-2 text-sm text-[#A1AFC4]">
+                <h3 className="font-display text-lg font-bold text-[#FAFAFA]">Clear Workspace?</h3>
+                <p className="mt-2 text-sm text-[#A1A1AA]">
                   This will remove the current client request, extracted requirements, and brief edits from this session.
                 </p>
                 <div className="mt-5 flex justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setConfirmClear(false)}
-                    className="rounded-xl border border-[#293650] bg-[#111827] px-4 py-2 text-xs font-semibold text-[#A1AFC4] hover:text-white"
+                    className="rounded-xl border border-[#27272A] bg-[#111114] px-4 py-2 text-xs font-semibold text-[#A1A1AA] hover:text-white"
                   >
                     Cancel
                   </button>
@@ -405,14 +405,14 @@ export default function App() {
               className="lg:col-span-5 space-y-6"
             >
               <div>
-                <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+                <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#FAFAFA] sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
                   Before you build it,{' '}
-                  <span className="relative inline-block bg-gradient-to-r from-[#22D3EE] via-[#3B82F6] to-[#C084FC] bg-clip-text text-transparent">
+                  <span className="relative inline-block bg-gradient-to-r from-[#2DD4BF] via-[#14B8A6] to-[#FB7185] bg-clip-text text-transparent">
                     understand it.
-                    <span className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-[#22D3EE] to-[#7C3AED] opacity-80" />
+                    <span className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-[#2DD4BF] to-[#0D9488] opacity-80" />
                   </span>
                 </h1>
-                <p className="mt-4 text-sm leading-relaxed text-[#A1AFC4] sm:text-base">
+                <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
                   Transform vague client requests into structured, evidence-backed project briefs.
                   Understand what is agreed, what needs clarification, and what remains undecided.
                 </p>
@@ -427,9 +427,9 @@ export default function App() {
                 ].map((label) => (
                   <span
                     key={label}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#293650] bg-[#151D33]/80 px-3 py-1 text-xs font-medium text-[#A1AFC4]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#27272A] bg-[#141418]/80 px-3 py-1 text-xs font-medium text-[#A1A1AA]"
                   >
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#2DD4BF]" aria-hidden="true" />
                     {label}
                   </span>
                 ))}
@@ -442,21 +442,21 @@ export default function App() {
                   return (
                     <div
                       key={card.title}
-                      className={`group flex items-start gap-3 rounded-xl border bg-[#151D33]/80 p-3.5 transition duration-200 hover:-translate-y-0.5 ${card.border}`}
+                      className={`group flex items-start gap-3 rounded-xl border bg-[#141418]/80 p-3.5 transition duration-200 hover:-translate-y-0.5 ${card.border}`}
                     >
                       <div className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${card.tint} ${card.accent}`}>
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-display text-xs font-bold text-[#F8FAFC]">
+                          <span className="font-display text-xs font-bold text-[#FAFAFA]">
                             {card.title}
                           </span>
                           <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${card.badge}`}>
                             Status
                           </span>
                         </div>
-                        <p className="mt-0.5 text-xs leading-relaxed text-[#A1AFC4]">{card.desc}</p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-[#A1A1AA]">{card.desc}</p>
                       </div>
                     </div>
                   );
@@ -471,18 +471,18 @@ export default function App() {
               transition={{ duration: 0.32, delay: 0.05 }}
               className="lg:col-span-7"
             >
-              <div className="relative rounded-2xl bg-gradient-to-br from-[#3B82F6]/30 via-[#293650] to-[#7C3AED]/30 p-[1px] shadow-2xl shadow-[#2563EB]/10">
-                <div className="rounded-2xl bg-[#151D33]/95 p-5 sm:p-6 backdrop-blur-xl">
+              <div className="relative rounded-2xl bg-gradient-to-br from-[#14B8A6]/30 via-[#27272A] to-[#0D9488]/30 p-[1px] shadow-2xl shadow-[#10B981]/10">
+                <div className="rounded-2xl bg-[#141418]/95 p-5 sm:p-6 backdrop-blur-xl">
                   <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
                       <label
                         htmlFor="client-request-input"
-                        className="font-display text-sm font-bold text-[#F8FAFC]"
+                        className="font-display text-sm font-bold text-[#FAFAFA]"
                       >
                         Paste Client Project Request
                       </label>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34D399]/30 bg-[#34D399]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#34D399]">
-                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#34D399]" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#10B981]">
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#10B981]" />
                         Ready to analyze
                       </span>
                     </div>
@@ -493,9 +493,9 @@ export default function App() {
                         setRequestText(JUDGE_DEMO_EXAMPLE.text);
                         setError(null);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#C084FC]/40 bg-[#7C3AED]/15 px-3 py-1 text-xs font-bold text-[#E9D5FF] hover:bg-[#7C3AED]/30 transition"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#FB7185]/40 bg-[#0D9488]/15 px-3 py-1 text-xs font-bold text-[#FFE4E6] hover:bg-[#0D9488]/30 transition"
                     >
-                      <Sparkles className="h-3.5 w-3.5 text-[#C084FC]" />
+                      <Sparkles className="h-3.5 w-3.5 text-[#FB7185]" />
                       {JUDGE_DEMO_EXAMPLE.label}
                     </button>
                   </div>
@@ -515,17 +515,17 @@ export default function App() {
                       }
                     }}
                     placeholder="Paste a WhatsApp message, email, or informal project brief here..."
-                    className="w-full rounded-xl border border-[#293650] bg-[#0B1020] p-4 text-sm leading-relaxed text-[#F8FAFC] placeholder:text-[#718096] transition focus:border-[#22D3EE]"
+                    className="w-full rounded-xl border border-[#27272A] bg-[#09090B] p-4 text-sm leading-relaxed text-[#FAFAFA] placeholder:text-[#71717A] transition focus:border-[#2DD4BF]"
                   />
 
                   <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1.5 text-[#718096]">
-                      <Lock className="h-3 w-3 text-[#22D3EE]" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 text-[#71717A]">
+                      <Lock className="h-3 w-3 text-[#2DD4BF]" aria-hidden="true" />
                       Sent only for live analysis; not stored. Remove personal names or secrets.
                     </span>
                     <span
                       className={`font-mono text-xs font-medium ${
-                        isOverLimit ? 'font-bold text-rose-400' : 'text-[#A1AFC4]'
+                        isOverLimit ? 'font-bold text-rose-400' : 'text-[#A1A1AA]'
                       }`}
                     >
                       {charCount.toLocaleString()} / {MAX_CHARS.toLocaleString()} chars
@@ -534,7 +534,7 @@ export default function App() {
 
                   {/* Example Template Chips */}
                   <div className="mt-4">
-                    <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#718096]">
+                    <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">
                       Or load an editable template
                     </div>
                     <div className="flex flex-wrap gap-1.5">
@@ -546,7 +546,7 @@ export default function App() {
                             setRequestText(tpl.text);
                             setError(null);
                           }}
-                          className="rounded-lg border border-[#293650] bg-[#111827] px-2.5 py-1 text-xs font-medium text-[#A1AFC4] hover:border-[#3B82F6] hover:bg-[#1B2740] hover:text-white transition"
+                          className="rounded-lg border border-[#27272A] bg-[#111114] px-2.5 py-1 text-xs font-medium text-[#A1A1AA] hover:border-[#14B8A6] hover:bg-[#1C1C22] hover:text-white transition"
                         >
                           {tpl.label}
                         </button>
@@ -573,16 +573,16 @@ export default function App() {
                     </div>
                   )}
 
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#293650] pt-4">
-                    <span className="inline-flex items-center gap-1.5 text-xs text-[#A1AFC4]">
-                      <ShieldCheck className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#27272A] pt-4">
+                    <span className="inline-flex items-center gap-1.5 text-xs text-[#A1A1AA]">
+                      <ShieldCheck className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
                       AI interprets. Code verifies quotes. You approve.
                     </span>
                     <button
                       type="button"
                       disabled={loading}
                       onClick={handleAnalyze}
-                      className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#2563EB]/25 hover:brightness-110 active:scale-[0.99] disabled:opacity-60 transition cursor-pointer"
+                      className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#10B981] to-[#0D9488] px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#10B981]/25 hover:brightness-110 active:scale-[0.99] disabled:opacity-60 transition cursor-pointer"
                     >
                       {loading ? (
                         <>
@@ -611,11 +611,11 @@ export default function App() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               role="status"
-              className="mb-8 rounded-2xl border border-[#3B82F6]/40 bg-[#151D33] p-6 shadow-xl"
+              className="mb-8 rounded-2xl border border-[#14B8A6]/40 bg-[#141418] p-6 shadow-xl"
             >
               <div className="flex items-center justify-center gap-3">
-                <Loader2 className="h-6 w-6 animate-spin text-[#22D3EE]" />
-                <p className="font-display text-base font-bold text-[#F8FAFC]">
+                <Loader2 className="h-6 w-6 animate-spin text-[#2DD4BF]" />
+                <p className="font-display text-base font-bold text-[#FAFAFA]">
                   Analyzing client request &amp; verifying evidence...
                 </p>
               </div>
@@ -627,7 +627,7 @@ export default function App() {
                 ].map((step) => (
                   <div
                     key={step}
-                    className="rounded-xl border border-[#293650] bg-[#111827] px-3 py-2 text-center text-xs font-semibold text-[#A1AFC4]"
+                    className="rounded-xl border border-[#27272A] bg-[#111114] px-3 py-2 text-center text-xs font-semibold text-[#A1A1AA]"
                   >
                     {step}
                   </div>
@@ -645,63 +645,63 @@ export default function App() {
               className="space-y-6"
             >
               {/* Dashboard Header + 4 Summary Cards */}
-              <div className="rounded-2xl border border-[#293650] bg-[#151D33]/90 p-5 shadow-xl">
+              <div className="rounded-2xl border border-[#27272A] bg-[#141418]/90 p-5 shadow-xl">
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="font-display text-xl font-extrabold text-[#F8FAFC]">
+                      <h2 className="font-display text-xl font-extrabold text-[#FAFAFA]">
                         Scope Intelligence Dashboard
                       </h2>
-                      <span className="rounded-full border border-[#34D399]/30 bg-[#34D399]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#34D399]">
+                      <span className="rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#10B981]">
                         Analysis Complete
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-[#A1AFC4]">{analysis.projectOverview}</p>
+                    <p className="mt-1 text-xs text-[#A1A1AA]">{analysis.projectOverview}</p>
                   </div>
                   <button
                     type="button"
                     onClick={handleAnalyze}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#293650] bg-[#1B2740] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#22D3EE] transition"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#27272A] bg-[#1C1C22] px-3 py-1.5 text-xs font-semibold text-[#FAFAFA] hover:border-[#2DD4BF] transition"
                   >
-                    <RefreshCw className="h-3.5 w-3.5 text-[#22D3EE]" />
+                    <RefreshCw className="h-3.5 w-3.5 text-[#2DD4BF]" />
                     Re-analyze
                   </button>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <div className="rounded-xl border border-[#34D399]/30 bg-[#111827] p-4 transition hover:-translate-y-0.5">
-                    <div className="flex items-center justify-between text-xs font-medium text-[#A1AFC4]">
+                  <div className="rounded-xl border border-[#10B981]/30 bg-[#111114] p-4 transition hover:-translate-y-0.5">
+                    <div className="flex items-center justify-between text-xs font-medium text-[#A1A1AA]">
                       <span>Confirmed</span>
-                      <CheckCircle2 className="h-4 w-4 text-[#34D399]" />
+                      <CheckCircle2 className="h-4 w-4 text-[#10B981]" />
                     </div>
-                    <div className="mt-2 font-display text-3xl font-extrabold text-[#34D399]">
+                    <div className="mt-2 font-display text-3xl font-extrabold text-[#10B981]">
                       {confirmedCount}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-[#FBBF24]/30 bg-[#111827] p-4 transition hover:-translate-y-0.5">
-                    <div className="flex items-center justify-between text-xs font-medium text-[#A1AFC4]">
+                  <div className="rounded-xl border border-[#F59E0B]/30 bg-[#111114] p-4 transition hover:-translate-y-0.5">
+                    <div className="flex items-center justify-between text-xs font-medium text-[#A1A1AA]">
                       <span>Unclear</span>
-                      <AlertTriangle className="h-4 w-4 text-[#FBBF24]" />
+                      <AlertTriangle className="h-4 w-4 text-[#F59E0B]" />
                     </div>
-                    <div className="mt-2 font-display text-3xl font-extrabold text-[#FBBF24]">
+                    <div className="mt-2 font-display text-3xl font-extrabold text-[#F59E0B]">
                       {unclearCount}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-[#C084FC]/30 bg-[#111827] p-4 transition hover:-translate-y-0.5">
-                    <div className="flex items-center justify-between text-xs font-medium text-[#A1AFC4]">
+                  <div className="rounded-xl border border-[#FB7185]/30 bg-[#111114] p-4 transition hover:-translate-y-0.5">
+                    <div className="flex items-center justify-between text-xs font-medium text-[#A1A1AA]">
                       <span>Missing</span>
-                      <HelpCircle className="h-4 w-4 text-[#C084FC]" />
+                      <HelpCircle className="h-4 w-4 text-[#FB7185]" />
                     </div>
-                    <div className="mt-2 font-display text-3xl font-extrabold text-[#C084FC]">
+                    <div className="mt-2 font-display text-3xl font-extrabold text-[#FB7185]">
                       {missingCount}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-[#3B82F6]/30 bg-[#111827] p-4 transition hover:-translate-y-0.5">
-                    <div className="flex items-center justify-between text-xs font-medium text-[#A1AFC4]">
+                  <div className="rounded-xl border border-[#14B8A6]/30 bg-[#111114] p-4 transition hover:-translate-y-0.5">
+                    <div className="flex items-center justify-between text-xs font-medium text-[#A1A1AA]">
                       <span>Total Items</span>
-                      <Layers className="h-4 w-4 text-[#22D3EE]" />
+                      <Layers className="h-4 w-4 text-[#2DD4BF]" />
                     </div>
-                    <div className="mt-2 font-display text-3xl font-extrabold text-[#F8FAFC]">
+                    <div className="mt-2 font-display text-3xl font-extrabold text-[#FAFAFA]">
                       {totalCount}
                     </div>
                   </div>
@@ -711,7 +711,7 @@ export default function App() {
               {/* Animated Navigation Tabs */}
               <nav
                 aria-label="Workspace sections"
-                className="flex flex-wrap gap-2 border-b border-[#293650] pb-3"
+                className="flex flex-wrap gap-2 border-b border-[#27272A] pb-3"
               >
                 {[
                   { id: 'overview', label: 'Overview' },
@@ -730,13 +730,13 @@ export default function App() {
                     className={`relative rounded-xl px-4 py-2 text-xs font-bold transition ${
                       activeTab === tab.id
                         ? 'text-white'
-                        : 'border border-[#293650] bg-[#151D33] text-[#A1AFC4] hover:border-[#3B82F6] hover:text-white'
+                        : 'border border-[#27272A] bg-[#141418] text-[#A1A1AA] hover:border-[#14B8A6] hover:text-white'
                     }`}
                   >
                     {activeTab === tab.id && (
                       <motion.span
                         layoutId="activeTabPill"
-                        className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED]"
+                        className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-[#10B981] to-[#0D9488]"
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -808,8 +808,8 @@ export default function App() {
           )}
 
           {/* Footer */}
-          <footer className="mt-16 border-t border-[#293650] pt-6 pb-8 text-center text-xs text-[#718096]">
-            <span className="font-semibold text-[#F8FAFC]">BriefReady</span> · Extract requirements.
+          <footer className="mt-16 border-t border-[#27272A] pt-6 pb-8 text-center text-xs text-[#71717A]">
+            <span className="font-semibold text-[#FAFAFA]">BriefReady</span> · Extract requirements.
             Never invent them. · AI interprets, code verifies quotes, humans approve.
           </footer>
         </main>

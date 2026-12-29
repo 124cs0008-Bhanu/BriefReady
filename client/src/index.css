@@ -1,21 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg-main: #0B1020;
-  --bg-secondary: #111827;
-  --bg-card: #151D33;
-  --bg-elevated: #1B2740;
-  --blue-primary: #2563EB;
-  --blue-electric: #3B82F6;
-  --purple-accent: #7C3AED;
-  --cyan-accent: #22D3EE;
-  --text-primary: #F8FAFC;
-  --text-secondary: #A1AFC4;
-  --text-muted: #718096;
-  --border-subtle: #293650;
-  --status-confirmed: #34D399;
-  --status-unclear: #FBBF24;
-  --status-missing: #C084FC;
+  --bg-main: #09090B;
+  --bg-secondary: #111114;
+  --bg-card: #141418;
+  --bg-elevated: #1C1C22;
+  --accent-emerald: #10B981;
+  --accent-teal: #14B8A6;
+  --accent-amber: #F59E0B;
+  --accent-coral: #FB7185;
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --border-subtle: #27272A;
 }
 
 @layer base {
@@ -37,13 +34,11 @@
   }
 }
 
-/* Subtle architectural dot grid */
 .bg-dot-grid {
-  background-image: radial-gradient(rgba(161, 175, 196, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(161, 161, 170, 0.12) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Ambient orb slow drift */
 @keyframes orbFloat {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
@@ -61,9 +56,8 @@
   animation: orbFloat 19s ease-in-out infinite reverse;
 }
 
-/* Accessible visible focus rings */
 *:focus-visible {
-  outline: 2px solid #22D3EE;
+  outline: 2px solid #10B981;
   outline-offset: 2px;
 }
 
