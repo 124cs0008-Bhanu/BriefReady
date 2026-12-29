@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root {
+  --br-cream: #FDFBD4;
+  --br-surface: #FFFDF5;
+  --br-card: #FFFFFF;
+  --br-olive: #BDB96A;
+  --br-lavender: #C1BFFF;
+  --br-orchid: #CF6DFC;
+  --br-ink: #1C1C22;
+  --br-muted: #52525E;
+  --br-border: #E5E1C3;
+}
+
+@layer base {
+  body {
+    background-color: var(--br-cream);
+    color: var(--br-ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+}
+
+/* Accessible visible focus rings */
+*:focus-visible {
+  outline: 2px solid #7C2AE8;
+  outline-offset: 2px;
+}

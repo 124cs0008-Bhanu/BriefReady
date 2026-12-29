@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>BriefReady — Round 2 Hackathon Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: 'Inter', sans-serif;
+      font-size: 9pt;
+      color: #52525E;
+    }
+    @bottom-left {
+      content: "BriefReady · HackTheFuture Round 2 · Team Sloggers";
+      font-family: 'Inter', sans-serif;
+      font-size: 9pt;
+      color: #52525E;
+    }
+  }
+  @page :first {
+    @bottom-right { content: none; }
+    @bottom-left { content: none; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #1C1C22;
+    background: #FFFFFF;
+    margin: 0;
+    line-height: 1.5;
+    font-size: 10pt;
+  }
+  .cover {
+    background: #FDFBD4;
+    border: 2px solid #BDB96A;
+    border-radius: 16px;
+    padding: 36px 32px;
+    min-height: 252mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+  }
+  .pill {
+    display: inline-block;
+    background: #C1BFFF;
+    color: #1C1C22;
+    font-weight: 700;
+    font-size: 9pt;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .cover h1 {
+    font-size: 36pt;
+    margin: 18px 0 8px 0;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .cover .tagline {
+    font-size: 16pt;
+    color: #5B137A;
+    font-weight: 700;
+    margin: 0 0 18px 0;
+  }
+  .cover .subtitle {
+    font-size: 11.5pt;
+    color: #52525E;
+    max-width: 500px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    background: #FFFFFF;
+    border: 1px solid #E5E1C3;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 24px;
+  }
+  .meta-label { font-size: 8pt; text-transform: uppercase; color: #52525E; font-weight: 700; }
+  .meta-val { font-size: 10.5pt; font-weight: 600; margin-top: 2px; }
+  h2 {
+    font-size: 14pt;
+    border-left: 5px solid #CF6DFC;
+    padding-left: 10px;
+    margin: 22px 0 10px 0;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11pt; margin: 14px 0 6px 0; color: #2D286B; page-break-after: avoid; }
+  p { margin: 6px 0 10px 0; }
+  ul, ol { margin: 6px 0 10px 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px 0;
+    font-size: 9pt;
+    page-break-inside: avoid;
+  }
+  th {
+    background: #FDFBD4;
+    border: 1px solid #BDB96A;
+    text-align: left;
+    padding: 7px 8px;
+    font-weight: 700;
+  }
+  td {
+    border: 1px solid #E5E1C3;
+    padding: 6px 8px;
+    vertical-align: top;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 8pt;
+    font-weight: 700;
+  }
+  .b-impl { background: #EEF2D6; color: #2F3310; border: 1px solid #BDB96A; }
+  .b-test { background: #C1BFFF; color: #1C1C22; }
+  .b-plan { background: #FCEBFF; color: #5B137A; border: 1px solid #CF6DFC; }
+  .b-none { background: #F4F4F5; color: #52525E; }
+  .callout {
+    background: #FFFDF5;
+    border: 1px solid #BDB96A;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    page-break-inside: avoid;
+  }
+  .screenshot-box {
+    border: 1px solid #E5E1C3;
+    border-radius: 10px;
+    padding: 10px;
+    background: #FFFDF5;
+    text-align: center;
+    page-break-inside: avoid;
+    margin: 12px 0;
+  }
+  .screenshot-box img {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid #E5E1C3;
+  }
+  .caption { font-size: 8.5pt; color: #52525E; margin-top: 6px; }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER PAGE -->
+<div class="cover">
+  <div>
+    <span class="pill">HackTheFuture Hackathon · Round 2 — The Build</span>
+    <h1>BriefReady</h1>
+    <p class="tagline">Extract requirements. Never invent them.</p>
+    <p class="subtitle">
+      An AI-powered Scope Intelligence Platform that transforms vague, informal client requests into
+      evidence-linked, editable project briefs through deterministic application-level verification.
+    </p>
+  </div>
+
+  <div>
+    <div class="meta-grid">
+      <div><div class="meta-label">Team</div><div class="meta-val">Team Sloggers</div></div>
+      <div><div class="meta-label">Participant</div><div class="meta-val">Bhanu Prakash Patnam</div></div>
+      <div><div class="meta-label">Institution</div><div class="meta-val">IIITDM Kurnool</div></div>
+      <div><div class="meta-label">Submission Stage</div><div class="meta-val">Round 2 — Working MVP &amp; Test Suite</div></div>
+      <div><div class="meta-label">Build Date</div><div class="meta-val">28 December 2026</div></div>
+      <div><div class="meta-label">Status Legend</div><div class="meta-val">Implemented · Tested · Planned (Round 3)</div></div>
+    </div>
+    <p style="font-size:8.5pt;color:#52525E;margin-top:14px;">
+      Integrity Note: Only implemented modules, executed automated tests (11 backend, 2 frontend), and
+      verified build outputs are reported as completed. Unexecuted live-LLM benchmarks and pending cloud
+      deployments are explicitly marked as Not Measured / Pending Deployment.
+    </p>
+  </div>
+</div>
+
+<!-- 2-4. EXECUTIVE SUMMARY, PROBLEM, OVERVIEW -->
+<h2>1. Executive Summary</h2>
+<p>
+  In Round 2, BriefReady transitioned from a Round 1 architectural proposal into a working full-stack
+  MVP. The application accepts an informal client message (up to 5,000 characters), extracts atomic
+  requirements via a server-side Google Gemini adapter, validates output structure with Zod, verifies
+  every quotation verbatim against the original input, applies deterministic classification rules,
+  filters context-aware missing decisions, and renders an interactive workspace where freelancers can
+  audit evidence, edit requirements, assemble a 9-section project brief, and copy Markdown outputs.
+</p>
+
+<h2>2. Problem Statement</h2>
+<p>
+  Clients routinely send short, ambiguous requests such as <em>“Build a modern website for my bakery.
+  It should look attractive, have an online ordering option, and be completed quickly.”</em> These
+  messages blend confirmed commitments with subjective buzzwords (“modern”, “quickly”), hedged wishes
+  (“maybe”), and omitted decisions (deadline, payment methods, content ownership). Unrestricted AI
+  tools often silently invent requirements to fill those gaps.
+</p>
+
+<h2>3. Product Overview &amp; Core Philosophy</h2>
+<div class="callout">
+  <strong>Core Philosophy:</strong> AI may interpret. Application code must verify. Humans must approve.
+  <br />Suggested items never become confirmed scope automatically; unresolved fields remain marked <code>To be confirmed</code>.
+</div>
+
+<h2>4. Actual Implemented Workflow</h2>
+<ol>
+  <li><strong>Input &amp; Guard:</strong> User pastes a request or loads an example template (up to 5,000 chars); empty or oversized inputs are rejected with 400/413 while preserving user text.</li>
+  <li><strong>AI Extraction:</strong> Server calls Gemini REST API with untrusted-data delimiters and strict JSON instructions, allowing one repair retry on malformed output.</li>
+  <li><strong>Zod Schema Validation:</strong> Enforces structure and strictly forbids <code>evidenceQuote</code> inside <code>gaps</code>.</li>
+  <li><strong>Evidence Verification:</strong> Server normalizes text with an index map and verifies exact substrings; unverified quotes become <code>Needs review</code>.</li>
+  <li><strong>Deterministic Classification:</strong> Hedges downgrade to <code>Unclear</code>, exclusions are preserved, vague terms are flagged, and numeric conflicts are marked <code>Unclear</code>.</li>
+  <li><strong>Context-Aware Gap Filtering:</strong> Project-type catalogues filter out irrelevant questions (e.g., no refund questions on portfolios).</li>
+  <li><strong>Interactive Review &amp; Export:</strong> User edits requirements, resolves gaps, checks deliverables, edits the 9-section brief, and copies Markdown or client questions.</li>
+</ol>
+
+<h2>5. Application Screenshot (Running Build)</h2>
+<div class="screenshot-box">
+  <img src="screenshot-welcome.png" alt="BriefReady Welcome Workspace Screenshot" />
+  <div class="caption">Figure 1: BriefReady Welcome Workspace rendered from the Vite production bundle using the Cream (#FDFBD4), Muted Olive (#BDB96A), Soft Lavender (#C1BFFF), and Vibrant Orchid (#CF6DFC) palette.</div>
+</div>
+
+<!-- 6-7. FEATURE TABLE & ARCHITECTURE -->
+<div class="page-break"></div>
+<h2>6. Feature Implementation Table</h2>
+<table>
+  <thead>
+    <tr><th>Feature</th><th>Round 1 Status</th><th>Round 2 Status</th><th>Verification</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Request input (5,000 char limit, templates, demo)</td><td>Proposed</td><td><span class="badge b-impl">Implemented</span></td><td><span class="badge b-test">Tested (T2, T3, UI)</span></td></tr>
+    <tr><td>Server-side Gemini LLM adapter + repair retry</td><td>Proposed</td><td><span class="badge b-impl">Implemented</span></td><td><span class="badge b-test">Tested (Mocked T5, Timeout)</span></td></tr>
+    <tr><td>Zod schema validation &amp; strict gap check</td><td>Proposed</td><td><span class="badge b-impl">Implemented</span></td><td><span class="badge b-test">Tested (T4)</span></td></tr>
+    <tr><td>Evidence verification &amp; offset mapping</td><td>Proposed</td><td><span class="badge b-impl">Implemented</span></td><td><span class="badge b-test">Tested (T6, T7)</span></td></tr>
+    <tr><td>Deterministic rules (hedging, negation, conflicts)</td><td>Proposed</td><td><span class="badge b-impl">Implemented</span></td><td><span class="badge b-test">Tested (T8, T9, T10)</span></td></tr>
+    <tr><td>Context-aware gap detection catalogue</td><td>Proposed</td><td><span class="badge b-impl">Implemented</span></td><td><span class="badge b-test">Tested (T11, T15)</span></td></tr>
+    <tr><td>9-section editable Project Brief Builder</td><td>Proposed</td><td><span class="badge b-impl">Implemented</span></td><td><span class="badge b-test">Tested (UI + Markdown)</span></td></tr>
+    <tr><td>Deliverables Checklist &amp; Clarification Centre</td><td>Proposed</td><td><span class="badge b-impl">Implemented</span></td><td><span class="badge b-test">Tested (UI)</span></td></tr>
+    <tr><td>Client Reply Merge / Conflict Engine / Local Save</td><td>Proposed (R3)</td><td><span class="badge b-plan">Planned for Round 3</span></td><td><span class="badge b-none">Not implemented</span></td></tr>
+  </tbody>
+</table>
+
+<h2>7. System Architecture</h2>
+<p>BriefReady cleanly separates presentation, deterministic verification, and external LLM inference:</p>
+<svg viewBox="0 0 760 150" width="100%" style="border:1px solid #E5E1C3;border-radius:10px;background:#FFFDF5;margin:8px 0;">
+  <rect x="15" y="30" width="160" height="85" rx="10" fill="#FFFFFF" stroke="#BDB96A" stroke-width="2"/>
+  <text x="95" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="#1C1C22">React + Vite UI</text>
+  <text x="95" y="76" text-anchor="middle" font-size="9" fill="#52525E">Input · Source Viewer</text>
+  <text x="95" y="92" text-anchor="middle" font-size="9" fill="#52525E">Brief Builder · Export</text>
+
+  <line x1="175" y1="72" x2="215" y2="72" stroke="#1C1C22" stroke-width="2"/>
+  <polygon points="215,67 225,72 215,77" fill="#1C1C22"/>
+
+  <rect x="225" y="20" width="310" height="105" rx="10" fill="#FFFFFF" stroke="#C1BFFF" stroke-width="2"/>
+  <text x="380" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#1C1C22">Express API (/api/analyze)</text>
+  <text x="380" y="60" text-anchor="middle" font-size="9" fill="#52525E">1. Input Guard &amp; Rate Limiter</text>
+  <text x="380" y="76" text-anchor="middle" font-size="9" fill="#52525E">2. Zod Schema + Repair Retry</text>
+  <text x="380" y="92" text-anchor="middle" font-size="9" fill="#52525E">3. Evidence Verifier (Index Map)</text>
+  <text x="380" y="108" text-anchor="middle" font-size="9" fill="#52525E">4. Rules Engine &amp; Gap Filter</text>
+
+  <line x1="535" y1="72" x2="575" y2="72" stroke="#1C1C22" stroke-width="2"/>
+  <polygon points="575,67 585,72 575,77" fill="#1C1C22"/>
+
+  <rect x="585" y="30" width="160" height="85" rx="10" fill="#FDF5FF" stroke="#CF6DFC" stroke-width="2"/>
+  <text x="665" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="#1C1C22">Gemini API</text>
+  <text x="665" y="76" text-anchor="middle" font-size="9" fill="#52525E">Server-Side Adapter</text>
+  <text x="665" y="92" text-anchor="middle" font-size="9" fill="#52525E">JSON Mime Output</text>
+</svg>
+
+<h2>8. AI/LLM Implementation, Evidence Verification &amp; Deterministic Rules</h2>
+<ul>
+  <li><strong>AI Extraction (<code>server/src/llmAdapter.js</code>):</strong> Uses <code>gemini-2.5-flash</code> via REST with <code>responseMimeType: "application/json"</code>, <code>temperature: 0.1</code>, 25s timeout, and untrusted-data delimiters.</li>
+  <li><strong>Evidence Verification (<code>server/src/evidenceVerifier.js</code>):</strong> Normalizes curly quotes, dashes, NFKC, and whitespace while maintaining a character-index map. Only exact substring matches pass; unverified quotes are downgraded to <code>Needs review</code>.</li>
+  <li><strong>Deterministic Classification (<code>server/src/classificationRules.js</code>):</strong> Flags 10 vague terms, forces hedged phrases to <code>Unclear</code>, preserves exclusions (<code>polarity: "exclusion"</code>), and flags numeric page-count conflicts.</li>
+  <li><strong>Context-Aware Gap Detection (<code>server/src/gapDetector.js</code>):</strong> Filters out e-commerce gaps on non-commerce requests and caps prioritized gaps at 8.</li>
+</ul>
+
+<h2>9. UI/UX Design Decisions &amp; Technology Stack</h2>
+<p>
+  The interface uses Plus Jakarta Sans for headings and Inter for body copy on a warm Cream canvas
+  (<code>#FDFBD4</code>), paired with Muted Olive (<code>#BDB96A</code>) for confirmed states, Soft
+  Lavender (<code>#C1BFFF</code>) for unclear items, and Vibrant Orchid (<code>#CF6DFC</code>) for primary
+  CTAs. Every status badge pairs an icon with explicit text so status is never conveyed by color alone.
+</p>
+<p>
+  <strong>Stack:</strong> React 19, Vite 7, Tailwind CSS v4, Lucide React, Node.js 22, Express 4, Zod 3,
+  express-rate-limit, Vitest 3, Supertest 7, Testing Library.
+</p>
+
+<!-- 10. TESTING & SECURITY -->
+<div class="page-break"></div>
+<h2>10. Testing Methodology &amp; Actual Results</h2>
+<p>All automated tests were executed after the final code edit using Vitest and Supertest (with deterministic mocked LLM responses for API failure/edge cases):</p>
+<table>
+  <thead>
+    <tr><th>Suite</th><th>Scope Tested</th><th>Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Backend (<code>server/tests/pipeline.test.js</code>)</td><td>Health check, empty/oversized input, strict gap schema, JSON repair retry, timeout, invented quotes, curly-quote offset mapping, hedging/negation/conflict rules, portfolio gap filtering, greeting-only</td><td><strong>11 / 11 Passed</strong> (323ms)</td></tr>
+    <tr><td>Frontend (<code>client/src/tests/App.test.jsx</code>)</td><td>Example population, analysis rendering (Confirmed/Unclear/Missing/9-section Brief), Markdown clipboard copy, input preservation on 503 error</td><td><strong>2 / 2 Passed</strong> (899ms)</td></tr>
+    <tr><td>Production Build (<code>vite build</code>)</td><td>Full client bundle compilation</td><td><strong>Passed</strong> (818ms)</td></tr>
+    <tr><td>Live-LLM Evaluation Set (20+ requests)</td><td>Live Gemini extraction precision/recall &amp; user usability sessions</td><td><strong>Not measured</strong> (requires live API key &amp; user sessions)</td></tr>
+  </tbody>
+</table>
+
+<h2>11. Security, Privacy &amp; Deployment</h2>
+<ul>
+  <li><strong>API Key Protection:</strong> <code>GEMINI_API_KEY</code> is read exclusively on the server via environment variables; never bundled into Vite.</li>
+  <li><strong>Input &amp; Output Safety:</strong> 16KB body limit, 5,000-char request cap, IP rate limiting, restricted CORS, and plain-text React rendering (no raw HTML injection).</li>
+  <li><strong>Deployment Configs:</strong> <code>vercel.json</code> (frontend) and <code>render.yaml</code> (backend) are included. Public URLs are pending live deployment with a configured <code>GEMINI_API_KEY</code>.</li>
+</ul>
+
+<h2>12. Round 1 vs. Round 2 Comparison &amp; Known Limitations</h2>
+<p>
+  <strong>Completed vs. Round 1:</strong> All 11 functional requirements (FR1–FR11) from the Round 1 plan
+  have been implemented and verified in code and automated tests.
+</p>
+<p>
+  <strong>Known Limitations:</strong> (1) Live Gemini extraction requires setting <code>GEMINI_API_KEY</code>
+  in the server environment; (2) Only English requests are tested; (3) Single-session state with no
+  database persistence; (4) Conflict detection currently targets page-count and basic numeric conflicts.
+</p>
+
+<h2>13. Three Major Round 3 Improvements (Planned)</h2>
+<ol>
+  <li><strong>Intelligent Client Reply Merge:</strong> Paste client answers to clarification questions, map replies to open decisions, cite the reply, and require user approval before updating confirmed scope.</li>
+  <li><strong>Contradiction &amp; Scope Conflict Intelligence:</strong> Dedicated conflict-detection engine across deadlines, quantities, and mutually exclusive features, displaying both quotes side-by-side.</li>
+  <li><strong>Persistent Versioned Draft Workspace:</strong> Opt-in browser local persistence, draft version history, diff comparison, and secure local data clearing.</li>
+</ol>
+
+<h2>14. Team Contributions, AI Disclosure &amp; Links</h2>
+<p>
+  <strong>Team Sloggers:</strong> Bhanu Prakash Patnam (IIITDM Kurnool) — Sole participant responsible for
+  product design, backend architecture, evidence verification pipeline, frontend workspace, test suite,
+  and report preparation.
+</p>
+<p>
+  <strong>AI Assistance Disclosure:</strong> AI coding assistance was used during Round 2 implementation
+  and report drafting, with all code verified via Vitest, Supertest, and Vite production builds. At
+  runtime, BriefReady uses Google Gemini API strictly as a structured extraction adapter.
+</p>
+<p>
+  <strong>Repository &amp; Deployment:</strong> Local Git repository initialized at <code>/Users/patnambhanuprakash/Desktop/Hack</code>;
+  <code>vercel.json</code> and <code>render.yaml</code> ready for cloud deployment.
+</p>
+
+<h2>15. Conclusion &amp; References</h2>
+<p>
+  BriefReady demonstrates that AI-assisted requirements analysis can be made trustworthy when paired with
+  strict schema validation, verbatim evidence verification, and deterministic scope-integrity rules.
+</p>
+<ul>
+  <li>ISO/IEC/IEEE 29148:2018 — Requirements Engineering</li>
+  <li>OWASP Top 10 for Large Language Model Applications</li>
+  <li>Google Gemini API Structured Outputs · Zod · W3C WCAG 2.2 · React · Express · Tailwind CSS</li>
+</ul>
+
+</body>
+</html>
