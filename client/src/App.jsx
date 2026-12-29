@@ -392,8 +392,14 @@ export default function App() {
                   setRequestText(e.target.value);
                   if (error) setError(null);
                 }}
+                onKeyDown={(e) => {
+                  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !loading) {
+                    e.preventDefault();
+                    handleAnalyze();
+                  }
+                }}
                 placeholder="Paste a WhatsApp message, email, or informal project brief here..."
-                className="w-full rounded-xl border border-[#E5E1C3] bg-[#FFFDF5] p-3.5 text-sm leading-relaxed text-[#1C1C22] placeholder:text-[#8A8A96] focus:border-[#CF6DFC] focus:bg-white"
+                className="w-full rounded-xl border border-[#E5E1C3] bg-[#FFFDF5] p-3.5 text-sm leading-relaxed text-[#1C1C22] placeholder:text-[#8A8A96] transition focus:border-[#CF6DFC] focus:bg-white"
               />
 
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -460,7 +466,7 @@ export default function App() {
                   type="button"
                   disabled={loading}
                   onClick={handleAnalyze}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#CF6DFC] px-5 py-2.5 text-sm font-bold text-[#1C1C22] shadow-xs hover:brightness-95 disabled:opacity-60 transition"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#CF6DFC] px-5 py-2.5 text-sm font-bold text-[#1C1C22] shadow-sm hover:brightness-95 active:scale-[0.99] disabled:opacity-60 transition cursor-pointer"
                 >
                   {loading ? (
                     <>
@@ -470,6 +476,9 @@ export default function App() {
                   ) : (
                     <>
                       Analyze Request
+                      <span className="hidden sm:inline rounded bg-black/10 px-1.5 py-0.5 text-[10px] font-semibold">
+                        ⌘↵
+                      </span>
                       <ArrowRight className="h-4 w-4" />
                     </>
                   )}
@@ -479,19 +488,32 @@ export default function App() {
           </div>
         </section>
 
-        {/* Loading Skeleton */}
+        {/* Loading Stepper */}
         {loading && (
           <div
             role="status"
-            className="mb-8 rounded-2xl border border-[#C1BFFF] bg-white p-6 text-center shadow-xs"
+            className="animate-fade-up mb-8 rounded-2xl border border-[#C1BFFF] bg-white p-6 shadow-sm"
           >
-            <Loader2 className="mx-auto h-7 w-7 animate-spin text-[#4B44B2]" />
-            <p className="mt-3 font-display text-base font-bold text-[#1C1C22]">
-              Extracting requirements &amp; verifying source quotations...
-            </p>
-            <p className="mt-1 text-xs text-[#52525E]">
-              Running Zod schema checks, quote offset verification, and project-type gap filtering.
-            </p>
+            <div className="flex items-center justify-center gap-3">
+              <Loader2 className="h-6 w-6 animate-spin text-[#4B44B2]" />
+              <p className="font-display text-base font-bold text-[#1C1C22]">
+                Analyzing client request &amp; verifying evidence...
+              </p>
+            </div>
+            <div className="mx-auto mt-4 grid max-w-2xl gap-2 sm:grid-cols-3">
+              {[
+                '1. Structured AI Extraction',
+                '2. Verbatim Quote Verification',
+                '3. Scope Rules & Gap Filtering',
+              ].map((step) => (
+                <div
+                  key={step}
+                  className="rounded-xl border border-[#E5E1C3] bg-[#FFFDF5] px-3 py-2 text-center text-xs font-semibold text-[#52525E]"
+                >
+                  {step}
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
@@ -586,6 +608,10 @@ export default function App() {
             )}
           </div>
         )}
+        {/* Footer */}
+        <footer className="mt-14 border-t border-[#E5E1C3] pt-6 pb-8 text-center text-xs text-[#52525E]">
+          <span className="font-semibold text-[#1C1C22]">BriefReady</span> · Extract requirements. Never invent them. · AI interprets, code verifies quotes, humans approve.
+        </footer>
       </main>
     </div>
   );

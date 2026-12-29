@@ -13,8 +13,15 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--br-cream);
+    background-image: radial-gradient(circle at 85% 10%, rgba(193, 191, 255, 0.18), transparent 38%),
+      radial-gradient(circle at 12% 85%, rgba(189, 185, 106, 0.14), transparent 42%);
+    background-attachment: fixed;
     color: var(--br-ink);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -29,4 +36,19 @@
 *:focus-visible {
   outline: 2px solid #7C2AE8;
   outline-offset: 2px;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.24s ease-out both;
 }
