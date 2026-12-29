@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { MotionConfig, motion, AnimatePresence } from 'framer-motion';
 import {
   Sparkles,
   Copy,
@@ -9,6 +10,11 @@ import {
   ShieldCheck,
   ArrowRight,
   Lock,
+  CheckCircle2,
+  AlertTriangle,
+  HelpCircle,
+  Layers,
+  RefreshCw,
 } from 'lucide-react';
 import { JUDGE_DEMO_EXAMPLE, EXAMPLE_TEMPLATES } from './data/examples.js';
 import {
@@ -17,7 +23,6 @@ import {
   questionsToText,
   deliverablesToText,
 } from './utils/briefAssembler.js';
-import { StatusBadge } from './components/StatusBadge.jsx';
 import { SourceViewer } from './components/SourceViewer.jsx';
 import { ScopeDashboard } from './components/ScopeDashboard.jsx';
 import { BriefBuilder } from './components/BriefBuilder.jsx';
@@ -46,6 +51,36 @@ async function copyTextToClipboard(text) {
   document.body.removeChild(textarea);
 }
 
+const SCOPE_CARDS = [
+  {
+    title: 'Confirmed',
+    desc: 'Explicitly committed in the client’s message with verbatim verified source wording.',
+    icon: CheckCircle2,
+    accent: 'text-[#34D399]',
+    border: 'border-[#34D399]/25 hover:border-[#34D399]/60',
+    tint: 'bg-[#34D399]/10',
+    badge: 'bg-[#34D399]/15 text-[#34D399] border-[#34D399]/30',
+  },
+  {
+    title: 'Unclear',
+    desc: 'Hedged, contradictory, or subjective terms (e.g. “modern”, “quickly”) needing clarity.',
+    icon: AlertTriangle,
+    accent: 'text-[#FBBF24]',
+    border: 'border-[#FBBF24]/25 hover:border-[#FBBF24]/60',
+    tint: 'bg-[#FBBF24]/10',
+    badge: 'bg-[#FBBF24]/15 text-[#FBBF24] border-[#FBBF24]/30',
+  },
+  {
+    title: 'Missing',
+    desc: 'Critical project-specific decisions omitted by the client (deadlines, payments, assets).',
+    icon: HelpCircle,
+    accent: 'text-[#C084FC]',
+    border: 'border-[#C084FC]/25 hover:border-[#C084FC]/60',
+    tint: 'bg-[#C084FC]/10',
+    badge: 'bg-[#C084FC]/15 text-[#C084FC] border-[#C084FC]/30',
+  },
+];
+
 export default function App() {
   const [requestText, setRequestText] = useState('');
   const [loading, setLoading] = useState(false);
@@ -53,11 +88,10 @@ export default function App() {
   const [analysis, setAnalysis] = useState(null);
   const [brief, setBrief] = useState(null);
   const [activeReqId, setActiveReqId] = useState(null);
-  const [activeTab, setActiveTab] = useState('all');
+  const [activeTab, setActiveTab] = useState('overview');
   const [confirmClear, setConfirmClear] = useState(false);
   const [copiedBanner, setCopiedBanner] = useState('');
 
-  // Re-assemble brief whenever structured analysis records change
   useEffect(() => {
     if (analysis) {
       setBrief(assembleProjectBrief(analysis));
@@ -97,7 +131,7 @@ export default function App() {
       setAnalysis(data);
       setBrief(assembleProjectBrief(data));
       setActiveReqId(null);
-      setActiveTab('all');
+      setActiveTab('overview');
     } catch (err) {
       setError(
         err.message ||
@@ -224,395 +258,562 @@ export default function App() {
     setConfirmClear(false);
   }
 
+  const confirmedCount = analysis
+    ? analysis.requirements.filter((r) => r.status === 'Confirmed').length
+    : 0;
+  const unclearCount = analysis
+    ? analysis.requirements.filter((r) => r.status === 'Unclear' || r.status === 'Needs review')
+        .length
+    : 0;
+  const missingCount = analysis ? (analysis.missingDecisions || []).length : 0;
+  const totalCount = analysis ? analysis.requirements.length + missingCount : 0;
+
   return (
-    <div className="min-h-screen bg-[#FDFBD4] text-[#1C1C22]">
-      {/* Top Bar */}
-      <header className="sticky top-0 z-20 border-b border-[#E5E1C3] bg-[#FDFBD4]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1C1C22] text-[#FDFBD4] font-display font-extrabold text-lg">
-              B
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-display text-lg font-extrabold tracking-tight">
-                  BriefReady
-                </span>
-                <span className="rounded-full border border-[#BDB96A] bg-[#EEF2D6] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#2F3310]">
-                  Scope Intelligence
-                </span>
-              </div>
-              <p className="text-xs text-[#52525E]">Extract requirements. Never invent them.</p>
-            </div>
-          </div>
-
-          {analysis && (
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => copyWithToast(briefToMarkdown(brief, analysis), 'Complete Brief (Markdown)')}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#CF6DFC] px-3 py-1.5 text-xs font-bold text-[#1C1C22] hover:brightness-95 transition"
-              >
-                <Copy className="h-3.5 w-3.5" />
-                Copy Complete Brief
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  copyWithToast(questionsToText(analysis.clarificationQuestions), 'Client Questions')
-                }
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#C1BFFF] px-3 py-1.5 text-xs font-bold text-[#1C1C22] hover:brightness-95 transition"
-              >
-                <Copy className="h-3.5 w-3.5" />
-                Copy Questions
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmClear(true)}
-                className="inline-flex items-center gap-1 rounded-xl border border-[#E5E1C3] bg-white px-3 py-1.5 text-xs font-semibold text-[#52525E] hover:text-[#1C1C22]"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                Clear
-              </button>
-            </div>
-          )}
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[#0B1020] text-[#F8FAFC] selection:bg-[#2563EB]/40 selection:text-white">
+        {/* Ambient Background Orbs & Subtle Dot Grid */}
+        <div className="pointer-events-none fixed inset-0 overflow-hidden">
+          <div className="bg-dot-grid absolute inset-0 opacity-60" />
+          <div className="animate-orb-slow absolute -top-28 -left-24 h-96 w-96 rounded-full bg-[#2563EB]/18 blur-[120px]" />
+          <div className="animate-orb-slower absolute top-20 right-[-80px] h-[420px] w-[420px] rounded-full bg-[#7C3AED]/16 blur-[130px]" />
+          <div className="animate-orb-slow absolute bottom-[-100px] left-1/3 h-80 w-80 rounded-full bg-[#22D3EE]/10 blur-[120px]" />
         </div>
-      </header>
 
-      {copiedBanner && (
-        <div
-          role="status"
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl bg-[#1C1C22] px-4 py-2.5 text-xs font-semibold text-[#FDFBD4] shadow-lg"
-        >
-          <Check className="h-4 w-4 text-[#CF6DFC]" />
-          Copied {copiedBanner} to clipboard
-        </div>
-      )}
-
-      {/* Clear Confirmation Modal */}
-      {confirmClear && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Confirm clear workspace"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
-        >
-          <div className="w-full max-w-md rounded-2xl border border-[#E5E1C3] bg-[#FFFDF5] p-6 shadow-xl">
-            <h3 className="font-display text-lg font-bold text-[#1C1C22]">Clear Workspace?</h3>
-            <p className="mt-2 text-sm text-[#52525E]">
-              This will remove the current client request, extracted requirements, and brief edits from this session.
-            </p>
-            <div className="mt-5 flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setConfirmClear(false)}
-                className="rounded-xl border border-[#E5E1C3] bg-white px-4 py-2 text-xs font-semibold text-[#1C1C22]"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={handleClearWorkspace}
-                className="rounded-xl bg-[#1C1C22] px-4 py-2 text-xs font-semibold text-white"
-              >
-                Yes, Clear Workspace
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        {/* Welcome / Input Workspace */}
-        <section className="mb-8 grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-5">
-            <div>
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#1C1C22] sm:text-4xl">
-                Before you build it, understand it.
-              </h1>
-              <p className="mt-3 text-sm leading-relaxed text-[#52525E] sm:text-base">
-                Turn unclear client requests into structured, evidence-backed project briefs. Know
-                what is agreed, what needs clarification, and what is still undecided.
-              </p>
-            </div>
-
-            {/* 3 Status Explainer */}
-            <div className="rounded-2xl border border-[#E5E1C3] bg-[#FFFDF5] p-4 space-y-2.5">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#52525E]">
-                Three-Status Scope Model
+        {/* Sticky Translucent Navbar */}
+        <header className="sticky top-0 z-30 border-b border-[#293650]/80 bg-[#0B1020]/75 backdrop-blur-xl">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#7C3AED] font-display text-lg font-extrabold text-white shadow-md shadow-[#2563EB]/25">
+                B
               </div>
-              <div className="flex items-start gap-2.5">
-                <StatusBadge type="Confirmed" className="mt-0.5 shrink-0" />
-                <p className="text-xs text-[#52525E]">
-                  Explicitly committed in the client’s message with verified source wording.
-                </p>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <StatusBadge type="Unclear" className="mt-0.5 shrink-0" />
-                <p className="text-xs text-[#52525E]">
-                  Hedged, contradictory, or subjective (e.g. “modern”, “quickly”) and needs clarification.
-                </p>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <StatusBadge type="Missing" className="mt-0.5 shrink-0" />
-                <p className="text-xs text-[#52525E]">
-                  Important decisions omitted by the client (deadlines, payments, content ownership).
-                </p>
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="font-display text-lg font-extrabold tracking-tight text-[#F8FAFC]">
+                    BriefReady
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#22D3EE]/30 bg-[#22D3EE]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#22D3EE]">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#22D3EE]" />
+                    AI Scope Intelligence
+                  </span>
+                </div>
+                <p className="text-xs text-[#A1AFC4]">Extract requirements. Never invent them.</p>
               </div>
             </div>
-          </div>
 
-          <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-[#E5E1C3] bg-white p-5 shadow-xs">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <label
-                  htmlFor="client-request-input"
-                  className="font-display text-sm font-bold text-[#1C1C22]"
-                >
-                  Paste Client Project Request
-                </label>
+            {analysis && (
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => {
-                    setRequestText(JUDGE_DEMO_EXAMPLE.text);
-                    setError(null);
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#CF6DFC] bg-[#FDF5FF] px-3 py-1 text-xs font-bold text-[#5B137A] hover:bg-[#fae6ff] transition"
+                  onClick={() =>
+                    copyWithToast(briefToMarkdown(brief, analysis), 'Complete Brief (Markdown)')
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] px-3.5 py-1.5 text-xs font-bold text-white shadow-md shadow-[#2563EB]/20 hover:brightness-110 transition"
                 >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  {JUDGE_DEMO_EXAMPLE.label}
+                  <Copy className="h-3.5 w-3.5" />
+                  Copy Complete Brief
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    copyWithToast(questionsToText(analysis.clarificationQuestions), 'Client Questions')
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#293650] bg-[#151D33] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#22D3EE] transition"
+                >
+                  <Copy className="h-3.5 w-3.5 text-[#C084FC]" />
+                  Copy Questions
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmClear(true)}
+                  className="inline-flex items-center gap-1 rounded-xl border border-[#293650] bg-[#111827] px-3 py-1.5 text-xs font-semibold text-[#A1AFC4] hover:border-rose-400/40 hover:text-rose-300 transition"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Clear
                 </button>
               </div>
+            )}
+          </div>
+        </header>
 
-              <textarea
-                id="client-request-input"
-                rows={6}
-                value={requestText}
-                onChange={(e) => {
-                  setRequestText(e.target.value);
-                  if (error) setError(null);
-                }}
-                onKeyDown={(e) => {
-                  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !loading) {
-                    e.preventDefault();
-                    handleAnalyze();
-                  }
-                }}
-                placeholder="Paste a WhatsApp message, email, or informal project brief here..."
-                className="w-full rounded-xl border border-[#E5E1C3] bg-[#FFFDF5] p-3.5 text-sm leading-relaxed text-[#1C1C22] placeholder:text-[#8A8A96] transition focus:border-[#CF6DFC] focus:bg-white"
-              />
+        {/* Animated Toast */}
+        <AnimatePresence>
+          {copiedBanner && (
+            <motion.div
+              initial={{ opacity: 0, y: 16, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              role="status"
+              className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-[#22D3EE]/40 bg-[#151D33] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] shadow-2xl shadow-black/50"
+            >
+              <Check className="h-4 w-4 text-[#34D399]" />
+              Copied {copiedBanner} to clipboard
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="inline-flex items-center gap-1 text-[#52525E]">
-                  <Lock className="h-3 w-3" aria-hidden="true" />
-                  Sent only for live analysis; not stored. Remove personal names or secrets.
-                </span>
-                <span
-                  className={`font-medium ${
-                    isOverLimit ? 'text-rose-700 font-bold' : 'text-[#52525E]'
-                  }`}
-                >
-                  {charCount.toLocaleString()} / {MAX_CHARS.toLocaleString()} chars
-                </span>
+        {/* Clear Confirmation Modal */}
+        <AnimatePresence>
+          {confirmClear && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Confirm clear workspace"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+            >
+              <motion.div
+                initial={{ scale: 0.95, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.95, opacity: 0 }}
+                className="w-full max-w-md rounded-2xl border border-[#293650] bg-[#151D33] p-6 shadow-2xl"
+              >
+                <h3 className="font-display text-lg font-bold text-[#F8FAFC]">Clear Workspace?</h3>
+                <p className="mt-2 text-sm text-[#A1AFC4]">
+                  This will remove the current client request, extracted requirements, and brief edits from this session.
+                </p>
+                <div className="mt-5 flex justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setConfirmClear(false)}
+                    className="rounded-xl border border-[#293650] bg-[#111827] px-4 py-2 text-xs font-semibold text-[#A1AFC4] hover:text-white"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleClearWorkspace}
+                    className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500"
+                  >
+                    Yes, Clear Workspace
+                  </button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <main className="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
+          {/* Hero / Input Workspace */}
+          <section className="mb-10 grid items-start gap-8 lg:grid-cols-12">
+            {/* Hero Left */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="lg:col-span-5 space-y-6"
+            >
+              <div>
+                <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+                  Before you build it,{' '}
+                  <span className="relative inline-block bg-gradient-to-r from-[#22D3EE] via-[#3B82F6] to-[#C084FC] bg-clip-text text-transparent">
+                    understand it.
+                    <span className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-[#22D3EE] to-[#7C3AED] opacity-80" />
+                  </span>
+                </h1>
+                <p className="mt-4 text-sm leading-relaxed text-[#A1AFC4] sm:text-base">
+                  Transform vague client requests into structured, evidence-backed project briefs.
+                  Understand what is agreed, what needs clarification, and what remains undecided.
+                </p>
               </div>
 
-              {/* Example Templates */}
-              <div className="mt-4">
-                <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#52525E]">
-                  Or load an editable template:
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {EXAMPLE_TEMPLATES.map((tpl) => (
+              {/* 3 Trust Indicators */}
+              <div className="flex flex-wrap gap-2.5">
+                {[
+                  'Evidence-backed analysis',
+                  'Intelligent scope detection',
+                  'Human-approved requirements',
+                ].map((label) => (
+                  <span
+                    key={label}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#293650] bg-[#151D33]/80 px-3 py-1 text-xs font-medium text-[#A1AFC4]"
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+                    {label}
+                  </span>
+                ))}
+              </div>
+
+              {/* 3 Scope Model Cards */}
+              <div className="space-y-2.5">
+                {SCOPE_CARDS.map((card) => {
+                  const Icon = card.icon;
+                  return (
+                    <div
+                      key={card.title}
+                      className={`group flex items-start gap-3 rounded-xl border bg-[#151D33]/80 p-3.5 transition duration-200 hover:-translate-y-0.5 ${card.border}`}
+                    >
+                      <div className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${card.tint} ${card.accent}`}>
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="font-display text-xs font-bold text-[#F8FAFC]">
+                            {card.title}
+                          </span>
+                          <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${card.badge}`}>
+                            Status
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-xs leading-relaxed text-[#A1AFC4]">{card.desc}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </motion.div>
+
+            {/* Hero Right: AI Workspace Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.32, delay: 0.05 }}
+              className="lg:col-span-7"
+            >
+              <div className="relative rounded-2xl bg-gradient-to-br from-[#3B82F6]/30 via-[#293650] to-[#7C3AED]/30 p-[1px] shadow-2xl shadow-[#2563EB]/10">
+                <div className="rounded-2xl bg-[#151D33]/95 p-5 sm:p-6 backdrop-blur-xl">
+                  <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <label
+                        htmlFor="client-request-input"
+                        className="font-display text-sm font-bold text-[#F8FAFC]"
+                      >
+                        Paste Client Project Request
+                      </label>
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34D399]/30 bg-[#34D399]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#34D399]">
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#34D399]" />
+                        Ready to analyze
+                      </span>
+                    </div>
+
                     <button
-                      key={tpl.id}
                       type="button"
                       onClick={() => {
-                        setRequestText(tpl.text);
+                        setRequestText(JUDGE_DEMO_EXAMPLE.text);
                         setError(null);
                       }}
-                      className="rounded-lg border border-[#E5E1C3] bg-[#FFFDF5] px-2.5 py-1 text-xs font-medium text-[#1C1C22] hover:border-[#BDB96A] hover:bg-[#EEF2D6]/50 transition"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#C084FC]/40 bg-[#7C3AED]/15 px-3 py-1 text-xs font-bold text-[#E9D5FF] hover:bg-[#7C3AED]/30 transition"
                     >
-                      {tpl.label}
+                      <Sparkles className="h-3.5 w-3.5 text-[#C084FC]" />
+                      {JUDGE_DEMO_EXAMPLE.label}
                     </button>
-                  ))}
+                  </div>
+
+                  <textarea
+                    id="client-request-input"
+                    rows={6}
+                    value={requestText}
+                    onChange={(e) => {
+                      setRequestText(e.target.value);
+                      if (error) setError(null);
+                    }}
+                    onKeyDown={(e) => {
+                      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !loading) {
+                        e.preventDefault();
+                        handleAnalyze();
+                      }
+                    }}
+                    placeholder="Paste a WhatsApp message, email, or informal project brief here..."
+                    className="w-full rounded-xl border border-[#293650] bg-[#0B1020] p-4 text-sm leading-relaxed text-[#F8FAFC] placeholder:text-[#718096] transition focus:border-[#22D3EE]"
+                  />
+
+                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="inline-flex items-center gap-1.5 text-[#718096]">
+                      <Lock className="h-3 w-3 text-[#22D3EE]" aria-hidden="true" />
+                      Sent only for live analysis; not stored. Remove personal names or secrets.
+                    </span>
+                    <span
+                      className={`font-mono text-xs font-medium ${
+                        isOverLimit ? 'font-bold text-rose-400' : 'text-[#A1AFC4]'
+                      }`}
+                    >
+                      {charCount.toLocaleString()} / {MAX_CHARS.toLocaleString()} chars
+                    </span>
+                  </div>
+
+                  {/* Example Template Chips */}
+                  <div className="mt-4">
+                    <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#718096]">
+                      Or load an editable template
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {EXAMPLE_TEMPLATES.map((tpl) => (
+                        <button
+                          key={tpl.id}
+                          type="button"
+                          onClick={() => {
+                            setRequestText(tpl.text);
+                            setError(null);
+                          }}
+                          className="rounded-lg border border-[#293650] bg-[#111827] px-2.5 py-1 text-xs font-medium text-[#A1AFC4] hover:border-[#3B82F6] hover:bg-[#1B2740] hover:text-white transition"
+                        >
+                          {tpl.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {error && (
+                    <div
+                      role="alert"
+                      className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200"
+                    >
+                      <div className="flex items-center gap-2">
+                        <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+                        <span>{error}</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleAnalyze}
+                        className="rounded-lg bg-rose-600 px-3 py-1 font-semibold text-white hover:bg-rose-500"
+                      >
+                        Retry
+                      </button>
+                    </div>
+                  )}
+
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#293650] pt-4">
+                    <span className="inline-flex items-center gap-1.5 text-xs text-[#A1AFC4]">
+                      <ShieldCheck className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
+                      AI interprets. Code verifies quotes. You approve.
+                    </span>
+                    <button
+                      type="button"
+                      disabled={loading}
+                      onClick={handleAnalyze}
+                      className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#2563EB]/25 hover:brightness-110 active:scale-[0.99] disabled:opacity-60 transition cursor-pointer"
+                    >
+                      {loading ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                          Analyzing Scope...
+                        </>
+                      ) : (
+                        <>
+                          Analyze Request
+                          <span className="hidden sm:inline rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold">
+                            ⌘↵
+                          </span>
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
+            </motion.div>
+          </section>
 
-              {error && (
-                <div
-                  role="alert"
-                  className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs text-rose-900"
-                >
-                  <div className="flex items-center gap-2">
-                    <AlertCircle className="h-4 w-4 shrink-0 text-rose-700" />
-                    <span>{error}</span>
+          {/* Loading Skeleton */}
+          {loading && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              role="status"
+              className="mb-8 rounded-2xl border border-[#3B82F6]/40 bg-[#151D33] p-6 shadow-xl"
+            >
+              <div className="flex items-center justify-center gap-3">
+                <Loader2 className="h-6 w-6 animate-spin text-[#22D3EE]" />
+                <p className="font-display text-base font-bold text-[#F8FAFC]">
+                  Analyzing client request &amp; verifying evidence...
+                </p>
+              </div>
+              <div className="mx-auto mt-4 grid max-w-2xl gap-2.5 sm:grid-cols-3">
+                {[
+                  '1. Structured AI Extraction',
+                  '2. Verbatim Quote Verification',
+                  '3. Scope Rules & Gap Filtering',
+                ].map((step) => (
+                  <div
+                    key={step}
+                    className="rounded-xl border border-[#293650] bg-[#111827] px-3 py-2 text-center text-xs font-semibold text-[#A1AFC4]"
+                  >
+                    {step}
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {/* Analysis Dashboard */}
+          {analysis && !loading && (
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.28 }}
+              className="space-y-6"
+            >
+              {/* Dashboard Header + 4 Summary Cards */}
+              <div className="rounded-2xl border border-[#293650] bg-[#151D33]/90 p-5 shadow-xl">
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h2 className="font-display text-xl font-extrabold text-[#F8FAFC]">
+                        Scope Intelligence Dashboard
+                      </h2>
+                      <span className="rounded-full border border-[#34D399]/30 bg-[#34D399]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#34D399]">
+                        Analysis Complete
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-[#A1AFC4]">{analysis.projectOverview}</p>
                   </div>
                   <button
                     type="button"
                     onClick={handleAnalyze}
-                    className="rounded-lg bg-rose-900 px-3 py-1 font-semibold text-white hover:opacity-90"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#293650] bg-[#1B2740] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#22D3EE] transition"
                   >
-                    Retry
+                    <RefreshCw className="h-3.5 w-3.5 text-[#22D3EE]" />
+                    Re-analyze
                   </button>
                 </div>
+
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  <div className="rounded-xl border border-[#34D399]/30 bg-[#111827] p-4 transition hover:-translate-y-0.5">
+                    <div className="flex items-center justify-between text-xs font-medium text-[#A1AFC4]">
+                      <span>Confirmed</span>
+                      <CheckCircle2 className="h-4 w-4 text-[#34D399]" />
+                    </div>
+                    <div className="mt-2 font-display text-3xl font-extrabold text-[#34D399]">
+                      {confirmedCount}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-[#FBBF24]/30 bg-[#111827] p-4 transition hover:-translate-y-0.5">
+                    <div className="flex items-center justify-between text-xs font-medium text-[#A1AFC4]">
+                      <span>Unclear</span>
+                      <AlertTriangle className="h-4 w-4 text-[#FBBF24]" />
+                    </div>
+                    <div className="mt-2 font-display text-3xl font-extrabold text-[#FBBF24]">
+                      {unclearCount}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-[#C084FC]/30 bg-[#111827] p-4 transition hover:-translate-y-0.5">
+                    <div className="flex items-center justify-between text-xs font-medium text-[#A1AFC4]">
+                      <span>Missing</span>
+                      <HelpCircle className="h-4 w-4 text-[#C084FC]" />
+                    </div>
+                    <div className="mt-2 font-display text-3xl font-extrabold text-[#C084FC]">
+                      {missingCount}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-[#3B82F6]/30 bg-[#111827] p-4 transition hover:-translate-y-0.5">
+                    <div className="flex items-center justify-between text-xs font-medium text-[#A1AFC4]">
+                      <span>Total Items</span>
+                      <Layers className="h-4 w-4 text-[#22D3EE]" />
+                    </div>
+                    <div className="mt-2 font-display text-3xl font-extrabold text-[#F8FAFC]">
+                      {totalCount}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Animated Navigation Tabs */}
+              <nav
+                aria-label="Workspace sections"
+                className="flex flex-wrap gap-2 border-b border-[#293650] pb-3"
+              >
+                {[
+                  { id: 'overview', label: 'Overview' },
+                  { id: 'requirements', label: `Requirements (${analysis.requirements.length})` },
+                  { id: 'deliverables', label: `Deliverables (${analysis.deliverables.length})` },
+                  {
+                    id: 'clarifications',
+                    label: `Clarifications (${analysis.clarificationQuestions.length})`,
+                  },
+                  { id: 'brief', label: 'Project Brief' },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`relative rounded-xl px-4 py-2 text-xs font-bold transition ${
+                      activeTab === tab.id
+                        ? 'text-white'
+                        : 'border border-[#293650] bg-[#151D33] text-[#A1AFC4] hover:border-[#3B82F6] hover:text-white'
+                    }`}
+                  >
+                    {activeTab === tab.id && (
+                      <motion.span
+                        layoutId="activeTabPill"
+                        className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED]"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                    {tab.label}
+                  </button>
+                ))}
+              </nav>
+
+              {(activeTab === 'overview' || activeTab === 'requirements') && (
+                <>
+                  <SourceViewer
+                    originalRequest={analysis.originalRequest}
+                    requirements={analysis.requirements}
+                    activeReqId={activeReqId}
+                    onSelectReq={setActiveReqId}
+                  />
+                  <ScopeDashboard
+                    analysis={analysis}
+                    activeReqId={activeReqId}
+                    onSelectReq={setActiveReqId}
+                    onUpdateRequirement={handleUpdateRequirement}
+                    onDeleteRequirement={handleDeleteRequirement}
+                    onAddRequirement={handleAddRequirement}
+                    onResolveGap={handleResolveGap}
+                  />
+                </>
               )}
 
-              <div className="mt-5 flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 text-xs text-[#52525E]">
-                  <ShieldCheck className="h-4 w-4 text-[#6D6924]" aria-hidden="true" />
-                  AI interprets. Code verifies quotes. You approve.
-                </span>
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={handleAnalyze}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#CF6DFC] px-5 py-2.5 text-sm font-bold text-[#1C1C22] shadow-sm hover:brightness-95 active:scale-[0.99] disabled:opacity-60 transition cursor-pointer"
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Analyzing Scope...
-                    </>
-                  ) : (
-                    <>
-                      Analyze Request
-                      <span className="hidden sm:inline rounded bg-black/10 px-1.5 py-0.5 text-[10px] font-semibold">
-                        ⌘↵
-                      </span>
-                      <ArrowRight className="h-4 w-4" />
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Loading Stepper */}
-        {loading && (
-          <div
-            role="status"
-            className="animate-fade-up mb-8 rounded-2xl border border-[#C1BFFF] bg-white p-6 shadow-sm"
-          >
-            <div className="flex items-center justify-center gap-3">
-              <Loader2 className="h-6 w-6 animate-spin text-[#4B44B2]" />
-              <p className="font-display text-base font-bold text-[#1C1C22]">
-                Analyzing client request &amp; verifying evidence...
-              </p>
-            </div>
-            <div className="mx-auto mt-4 grid max-w-2xl gap-2 sm:grid-cols-3">
-              {[
-                '1. Structured AI Extraction',
-                '2. Verbatim Quote Verification',
-                '3. Scope Rules & Gap Filtering',
-              ].map((step) => (
-                <div
-                  key={step}
-                  className="rounded-xl border border-[#E5E1C3] bg-[#FFFDF5] px-3 py-2 text-center text-xs font-semibold text-[#52525E]"
-                >
-                  {step}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Analysis Workspace */}
-        {analysis && !loading && (
-          <div className="space-y-6">
-            {/* Section Navigation Tabs */}
-            <nav
-              aria-label="Workspace sections"
-              className="flex flex-wrap gap-2 border-b border-[#E5E1C3] pb-3"
-            >
-              {[
-                { id: 'all', label: 'Full Workspace' },
-                { id: 'intelligence', label: 'Scope Intelligence' },
-                { id: 'brief', label: 'Project Brief (9 Sections)' },
-                { id: 'deliverables', label: `Deliverables (${analysis.deliverables.length})` },
-                {
-                  id: 'questions',
-                  label: `Client Questions (${analysis.clarificationQuestions.length})`,
-                },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
-                    activeTab === tab.id
-                      ? 'bg-[#1C1C22] text-[#FDFBD4]'
-                      : 'bg-white border border-[#E5E1C3] text-[#1C1C22] hover:border-[#BDB96A]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </nav>
-
-            {(activeTab === 'all' || activeTab === 'intelligence') && (
-              <>
-                <SourceViewer
-                  originalRequest={analysis.originalRequest}
-                  requirements={analysis.requirements}
-                  activeReqId={activeReqId}
-                  onSelectReq={setActiveReqId}
+              {(activeTab === 'overview' || activeTab === 'brief') && (
+                <BriefBuilder
+                  brief={brief}
+                  onUpdateBrief={setBrief}
+                  onCopyMarkdown={() =>
+                    copyWithToast(briefToMarkdown(brief, analysis), 'Brief Markdown')
+                  }
                 />
-                <ScopeDashboard
-                  analysis={analysis}
-                  activeReqId={activeReqId}
-                  onSelectReq={setActiveReqId}
-                  onUpdateRequirement={handleUpdateRequirement}
-                  onDeleteRequirement={handleDeleteRequirement}
-                  onAddRequirement={handleAddRequirement}
-                  onResolveGap={handleResolveGap}
+              )}
+
+              {(activeTab === 'overview' || activeTab === 'deliverables') && (
+                <DeliverablesChecklist
+                  deliverables={analysis.deliverables}
+                  onToggle={handleToggleDeliverable}
+                  onUpdate={handleUpdateDeliverable}
+                  onDelete={handleDeleteDeliverable}
+                  onAdd={handleAddDeliverable}
+                  onCopyChecklist={() =>
+                    copyWithToast(
+                      deliverablesToText(analysis.deliverables),
+                      'Deliverables Checklist'
+                    )
+                  }
                 />
-              </>
-            )}
+              )}
 
-            {(activeTab === 'all' || activeTab === 'brief') && (
-              <BriefBuilder
-                brief={brief}
-                onUpdateBrief={setBrief}
-                onCopyMarkdown={() =>
-                  copyWithToast(briefToMarkdown(brief, analysis), 'Brief Markdown')
-                }
-              />
-            )}
+              {(activeTab === 'overview' || activeTab === 'clarifications') && (
+                <ClarificationCentre
+                  questions={analysis.clarificationQuestions}
+                  onUpdateQuestion={handleUpdateQuestion}
+                  onCopyOne={(text) => copyWithToast(text, 'Clarification Question')}
+                  onCopyAll={() =>
+                    copyWithToast(
+                      questionsToText(analysis.clarificationQuestions),
+                      'All Client Questions'
+                    )
+                  }
+                />
+              )}
+            </motion.div>
+          )}
 
-            {(activeTab === 'all' || activeTab === 'deliverables') && (
-              <DeliverablesChecklist
-                deliverables={analysis.deliverables}
-                onToggle={handleToggleDeliverable}
-                onUpdate={handleUpdateDeliverable}
-                onDelete={handleDeleteDeliverable}
-                onAdd={handleAddDeliverable}
-                onCopyChecklist={() =>
-                  copyWithToast(deliverablesToText(analysis.deliverables), 'Deliverables Checklist')
-                }
-              />
-            )}
-
-            {(activeTab === 'all' || activeTab === 'questions') && (
-              <ClarificationCentre
-                questions={analysis.clarificationQuestions}
-                onUpdateQuestion={handleUpdateQuestion}
-                onCopyOne={(text) => copyWithToast(text, 'Clarification Question')}
-                onCopyAll={() =>
-                  copyWithToast(
-                    questionsToText(analysis.clarificationQuestions),
-                    'All Client Questions'
-                  )
-                }
-              />
-            )}
-          </div>
-        )}
-        {/* Footer */}
-        <footer className="mt-14 border-t border-[#E5E1C3] pt-6 pb-8 text-center text-xs text-[#52525E]">
-          <span className="font-semibold text-[#1C1C22]">BriefReady</span> · Extract requirements. Never invent them. · AI interprets, code verifies quotes, humans approve.
-        </footer>
-      </main>
-    </div>
+          {/* Footer */}
+          <footer className="mt-16 border-t border-[#293650] pt-6 pb-8 text-center text-xs text-[#718096]">
+            <span className="font-semibold text-[#F8FAFC]">BriefReady</span> · Extract requirements.
+            Never invent them. · AI interprets, code verifies quotes, humans approve.
+          </footer>
+        </main>
+      </div>
+    </MotionConfig>
   );
 }

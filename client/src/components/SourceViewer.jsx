@@ -1,8 +1,9 @@
-import { FileSearch, X } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { FileSearch, X, ShieldCheck } from 'lucide-react';
 
 /**
- * Renders the original client request with non-overlapping highlighted spans
- * for verified evidence quotes and active selection.
+ * Dark inset Evidence Viewer highlighting verified client wording
+ * with cyan/emerald/amber markers and interactive selection.
  */
 export function SourceViewer({ originalRequest, requirements, activeReqId, onSelectReq }) {
   if (!originalRequest) return null;
@@ -33,39 +34,46 @@ export function SourceViewer({ originalRequest, requirements, activeReqId, onSel
   }
 
   return (
-    <section
+    <motion.section
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25 }}
       aria-label="Original Client Request Evidence"
-      className="animate-fade-up rounded-2xl border border-[#E5E1C3] bg-[#FFFDF5] p-5 shadow-sm"
+      className="rounded-2xl border border-[#293650] bg-[#151D33]/90 p-5 shadow-lg shadow-black/20 backdrop-blur-sm"
     >
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EEF2D6] text-[#2F3310]">
+      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#22D3EE]/30 bg-[#22D3EE]/10 text-[#22D3EE]">
             <FileSearch className="h-4 w-4" aria-hidden="true" />
           </div>
           <div>
-            <h2 className="font-display text-base font-bold text-[#1C1C22]">
+            <h2 className="font-display text-base font-bold text-[#F8FAFC]">
               Original Request &amp; Evidence Traceability
             </h2>
-            <p className="text-[11px] text-[#52525E]">
-              Click any highlighted span to inspect its extracted requirement below
+            <p className="text-xs text-[#A1AFC4]">
+              Verified character offsets computed server-side — click any highlight to inspect
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-[#52525E]">
+        <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-[#A1AFC4]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-[#EEF2D6] border border-[#BDB96A]" />
-            Confirmed quote
+            <span className="h-2.5 w-2.5 rounded-sm border border-[#34D399]/60 bg-[#34D399]/20" />
+            Confirmed
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-[#F2F1FF] border border-[#C1BFFF]" />
-            Unclear quote
+            <span className="h-2.5 w-2.5 rounded-sm border border-[#FBBF24]/60 bg-[#FBBF24]/20" />
+            Unclear
+          </span>
+          <span className="inline-flex items-center gap-1 text-[#22D3EE]">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            Verbatim Match
           </span>
           {activeReqId && (
             <button
               type="button"
               onClick={() => onSelectReq?.(null)}
-              className="inline-flex items-center gap-1 rounded-full border border-[#E5E1C3] bg-white px-2 py-0.5 text-[11px] font-semibold text-[#1C1C22] hover:border-[#CF6DFC]"
+              className="inline-flex items-center gap-1 rounded-full border border-[#293650] bg-[#1B2740] px-2.5 py-0.5 text-[11px] font-semibold text-[#F8FAFC] hover:border-[#22D3EE] transition"
             >
               <X className="h-3 w-3" /> Clear focus
             </button>
@@ -73,31 +81,35 @@ export function SourceViewer({ originalRequest, requirements, activeReqId, onSel
         </div>
       </div>
 
-      <p className="whitespace-pre-wrap rounded-xl border border-[#E5E1C3] bg-white p-4 text-sm leading-7 text-[#1C1C22]">
-        {segments.map((seg, idx) => {
-          if (!seg.span) return <span key={idx}>{seg.text}</span>;
+      <div className="rounded-xl border border-[#293650] bg-[#0B1020] p-4 shadow-inner">
+        <p className="whitespace-pre-wrap text-sm leading-7 text-[#F8FAFC]">
+          {segments.map((seg, idx) => {
+            if (!seg.span) return <span key={idx}>{seg.text}</span>;
 
-          const isActive = seg.span.id === activeReqId;
-          const colorClass =
-            seg.span.status === 'Confirmed'
-              ? 'bg-[#EEF2D6]/90 border-b-2 border-[#BDB96A]'
-              : 'bg-[#F2F1FF]/90 border-b-2 border-[#C1BFFF]';
+            const isActive = seg.span.id === activeReqId;
+            const colorClass =
+              seg.span.status === 'Confirmed'
+                ? 'bg-[#34D399]/15 border-b-2 border-[#34D399] text-[#ECFDF5]'
+                : 'bg-[#FBBF24]/15 border-b-2 border-[#FBBF24] text-[#FFFBEB]';
 
-          return (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => onSelectReq?.(seg.span.id)}
-              className={`inline rounded px-1 py-0.5 text-left transition ${colorClass} ${
-                isActive ? 'ring-2 ring-[#CF6DFC] bg-[#FDF5FF]' : 'hover:opacity-80'
-              }`}
-              title={`Inspect ${seg.span.status} requirement`}
-            >
-              {seg.text}
-            </button>
-          );
-        })}
-      </p>
-    </section>
+            return (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => onSelectReq?.(seg.span.id)}
+                className={`inline rounded px-1 py-0.5 text-left transition ${colorClass} ${
+                  isActive
+                    ? 'ring-2 ring-[#22D3EE] bg-[#22D3EE]/20 text-white'
+                    : 'hover:brightness-125'
+                }`}
+                title={`Inspect ${seg.span.status} requirement`}
+              >
+                {seg.text}
+              </button>
+            );
+          })}
+        </p>
+      </div>
+    </motion.section>
   );
 }

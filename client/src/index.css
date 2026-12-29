@@ -1,30 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --br-cream: #FDFBD4;
-  --br-surface: #FFFDF5;
-  --br-card: #FFFFFF;
-  --br-olive: #BDB96A;
-  --br-lavender: #C1BFFF;
-  --br-orchid: #CF6DFC;
-  --br-ink: #1C1C22;
-  --br-muted: #52525E;
-  --br-border: #E5E1C3;
+  --bg-main: #0B1020;
+  --bg-secondary: #111827;
+  --bg-card: #151D33;
+  --bg-elevated: #1B2740;
+  --blue-primary: #2563EB;
+  --blue-electric: #3B82F6;
+  --purple-accent: #7C3AED;
+  --cyan-accent: #22D3EE;
+  --text-primary: #F8FAFC;
+  --text-secondary: #A1AFC4;
+  --text-muted: #718096;
+  --border-subtle: #293650;
+  --status-confirmed: #34D399;
+  --status-unclear: #FBBF24;
+  --status-missing: #C084FC;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   body {
-    background-color: var(--br-cream);
-    background-image: radial-gradient(circle at 85% 10%, rgba(193, 191, 255, 0.18), transparent 38%),
-      radial-gradient(circle at 12% 85%, rgba(189, 185, 106, 0.14), transparent 42%);
-    background-attachment: fixed;
-    color: var(--br-ink);
+    background-color: var(--bg-main);
+    color: var(--text-primary);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, .font-display {
@@ -32,23 +37,39 @@
   }
 }
 
+/* Subtle architectural dot grid */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(161, 175, 196, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Ambient orb slow drift */
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+.animate-orb-slow {
+  animation: orbFloat 14s ease-in-out infinite;
+}
+
+.animate-orb-slower {
+  animation: orbFloat 19s ease-in-out infinite reverse;
+}
+
 /* Accessible visible focus rings */
 *:focus-visible {
-  outline: 2px solid #7C2AE8;
+  outline: 2px solid #22D3EE;
   outline-offset: 2px;
 }
 
-@keyframes fadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-slow,
+  .animate-orb-slower {
+    animation: none;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-up {
-  animation: fadeSlideUp 0.24s ease-out both;
 }

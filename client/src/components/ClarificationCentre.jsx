@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { MessageSquareQuote, Copy, Check } from 'lucide-react';
 import { StatusBadge } from './StatusBadge.jsx';
 
@@ -30,27 +31,30 @@ export function ClarificationCentre({
   }
 
   return (
-    <section
+    <motion.section
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25 }}
       aria-label="Client Clarification Centre"
-      className="animate-fade-up rounded-2xl border border-[#E5E1C3] bg-white p-5 shadow-sm"
+      className="rounded-2xl border border-[#293650] bg-[#151D33] p-5 shadow-lg shadow-black/20"
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2F1FF] text-[#2D286B]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#C084FC]/35 bg-[#7C3AED]/15 text-[#C084FC]">
             <MessageSquareQuote className="h-4 w-4" aria-hidden="true" />
           </div>
           <div>
-            <h2 className="font-display text-lg font-bold text-[#1C1C22]">
+            <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
               Client Clarification Centre ({questions.length})
             </h2>
-            <p className="text-xs text-[#52525E]">
+            <p className="text-xs text-[#A1AFC4]">
               Prioritised questions ready to copy and send. Edit any question before copying.
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-xl border border-[#E5E1C3] bg-[#FFFDF5] p-0.5">
+          <div className="flex rounded-xl border border-[#293650] bg-[#0B1020] p-0.5">
             {['ALL', 'HIGH', 'MEDIUM', 'LOW'].map((p) => (
               <button
                 key={p}
@@ -58,8 +62,8 @@ export function ClarificationCentre({
                 onClick={() => setPriorityFilter(p)}
                 className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                   priorityFilter === p
-                    ? 'bg-[#1C1C22] text-[#FDFBD4]'
-                    : 'text-[#52525E] hover:text-[#1C1C22]'
+                    ? 'bg-[#2563EB] text-white'
+                    : 'text-[#A1AFC4] hover:text-white'
                 }`}
               >
                 {p}
@@ -70,7 +74,7 @@ export function ClarificationCentre({
           <button
             type="button"
             onClick={handleCopyAll}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#C1BFFF] px-3.5 py-2 text-xs font-bold text-[#1C1C22] hover:brightness-95 transition"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#C084FC] px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-[#7C3AED]/20 hover:brightness-110 transition"
           >
             {copiedAll ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             {copiedAll ? 'All Questions Copied!' : 'Copy All Questions'}
@@ -79,7 +83,7 @@ export function ClarificationCentre({
       </div>
 
       {filtered.length === 0 ? (
-        <p className="rounded-xl bg-[#FFFDF5] p-4 text-sm text-[#52525E]">
+        <p className="rounded-xl border border-[#293650] bg-[#111827] p-4 text-sm text-[#A1AFC4]">
           {questions.length === 0
             ? 'No open clarification questions remain.'
             : `No ${priorityFilter} priority questions.`}
@@ -89,22 +93,23 @@ export function ClarificationCentre({
           {filtered.map((q) => (
             <li
               key={q.id}
-              className="rounded-xl border border-[#E5E1C3] bg-[#FFFDF5] p-3.5 transition hover:border-[#C1BFFF]"
+              className="rounded-xl border border-[#293650] bg-[#111827] p-3.5 transition hover:border-[#7C3AED]/50"
             >
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusBadge type={q.priority} />
-                  <span className="text-xs font-medium text-[#52525E]">
-                    Addresses <strong className="text-[#1C1C22]">{q.targetType}</strong>: {q.targetTitle}
+                  <span className="text-xs font-medium text-[#A1AFC4]">
+                    Addresses <strong className="text-[#F8FAFC]">{q.targetType}</strong>:{' '}
+                    {q.targetTitle}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleCopySingle(q)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#E5E1C3] bg-white px-2.5 py-1 text-xs font-semibold text-[#1C1C22] hover:border-[#CF6DFC] transition"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#293650] bg-[#1B2740] px-2.5 py-1 text-xs font-semibold text-[#F8FAFC] hover:border-[#22D3EE] transition"
                 >
                   {copiedId === q.id ? (
-                    <Check className="h-3 w-3 text-emerald-700" />
+                    <Check className="h-3 w-3 text-[#34D399]" />
                   ) : (
                     <Copy className="h-3 w-3" />
                   )}
@@ -116,12 +121,12 @@ export function ClarificationCentre({
                 value={q.question}
                 onChange={(e) => onUpdateQuestion(q.id, e.target.value)}
                 aria-label={`Clarification question for ${q.targetTitle}`}
-                className="w-full rounded-lg border border-[#E5E1C3] bg-white p-2.5 text-sm text-[#1C1C22] focus:border-[#CF6DFC]"
+                className="w-full rounded-lg border border-[#293650] bg-[#0B1020] p-2.5 text-sm text-[#F8FAFC] focus:border-[#22D3EE]"
               />
             </li>
           ))}
         </ul>
       )}
-    </section>
+    </motion.section>
   );
 }
