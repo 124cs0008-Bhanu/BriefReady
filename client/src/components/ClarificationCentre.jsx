@@ -36,7 +36,7 @@ export function ClarificationCentre({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
       aria-label="Client Clarification Centre"
-      className="rounded-2xl border border-[#27272A] bg-[#141418] p-5 shadow-lg shadow-black/20"
+      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg shadow-slate-200/70"
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
@@ -44,17 +44,17 @@ export function ClarificationCentre({
             <MessageSquareQuote className="h-4 w-4" aria-hidden="true" />
           </div>
           <div>
-            <h2 className="font-display text-lg font-bold text-[#FAFAFA]">
+            <h2 className="font-display text-lg font-bold text-slate-900">
               Client Clarification Centre ({questions.length})
             </h2>
-            <p className="text-xs text-[#A1A1AA]">
+            <p className="text-xs text-slate-600">
               Prioritised questions ready to copy and send. Edit any question before copying.
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-xl border border-[#27272A] bg-[#09090B] p-0.5">
+          <div className="flex rounded-xl border border-slate-200 bg-white p-0.5">
             {['ALL', 'HIGH', 'MEDIUM', 'LOW'].map((p) => (
               <button
                 key={p}
@@ -63,7 +63,7 @@ export function ClarificationCentre({
                 className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                   priorityFilter === p
                     ? 'bg-[#10B981] text-white'
-                    : 'text-[#A1A1AA] hover:text-white'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {p}
@@ -83,7 +83,7 @@ export function ClarificationCentre({
       </div>
 
       {filtered.length === 0 ? (
-        <p className="rounded-xl border border-[#27272A] bg-[#111114] p-4 text-sm text-[#A1A1AA]">
+        <p className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
           {questions.length === 0
             ? 'No open clarification questions remain.'
             : `No ${priorityFilter} priority questions.`}
@@ -93,20 +93,20 @@ export function ClarificationCentre({
           {filtered.map((q) => (
             <li
               key={q.id}
-              className="rounded-xl border border-[#27272A] bg-[#111114] p-3.5 transition hover:border-[#0D9488]/50"
+              className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 transition hover:border-[#0D9488]/50"
             >
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusBadge type={q.priority} />
-                  <span className="text-xs font-medium text-[#A1A1AA]">
-                    Addresses <strong className="text-[#FAFAFA]">{q.targetType}</strong>:{' '}
+                  <span className="text-xs font-medium text-slate-600">
+                    Addresses <strong className="text-slate-900">{q.targetType}</strong>:{' '}
                     {q.targetTitle}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleCopySingle(q)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#27272A] bg-[#1C1C22] px-2.5 py-1 text-xs font-semibold text-[#FAFAFA] hover:border-[#2DD4BF] transition"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-900 hover:border-[#2DD4BF] transition"
                 >
                   {copiedId === q.id ? (
                     <Check className="h-3 w-3 text-[#10B981]" />
@@ -121,7 +121,7 @@ export function ClarificationCentre({
                 value={q.question}
                 onChange={(e) => onUpdateQuestion(q.id, e.target.value)}
                 aria-label={`Clarification question for ${q.targetTitle}`}
-                className="w-full rounded-lg border border-[#27272A] bg-[#09090B] p-2.5 text-sm text-[#FAFAFA] focus:border-[#2DD4BF]"
+                className="w-full rounded-lg border border-slate-200 bg-white p-2.5 text-sm text-slate-900 focus:border-[#2DD4BF]"
               />
             </li>
           ))}

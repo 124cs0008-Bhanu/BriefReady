@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --bg-main: #09090B;
-  --bg-secondary: #111114;
-  --bg-card: #141418;
-  --bg-elevated: #1C1C22;
-  --accent-emerald: #10B981;
-  --accent-teal: #14B8A6;
-  --accent-amber: #F59E0B;
-  --accent-coral: #FB7185;
-  --text-primary: #FAFAFA;
-  --text-secondary: #A1A1AA;
-  --text-muted: #71717A;
-  --border-subtle: #27272A;
+  --bg-main: #FFFFFF;
+  --bg-secondary: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #F1F5F9;
+  --accent-emerald: #059669;
+  --accent-teal: #0D9488;
+  --accent-amber: #D97706;
+  --accent-rose: #E11D48;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --border-subtle: #E2E8F0;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
@@ -35,7 +35,7 @@
 }
 
 .bg-dot-grid {
-  background-image: radial-gradient(rgba(161, 161, 170, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -57,7 +57,7 @@
 }
 
 *:focus-visible {
-  outline: 2px solid #10B981;
+  outline: 2px solid #059669;
   outline-offset: 2px;
 }
 
