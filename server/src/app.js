@@ -17,11 +17,19 @@ import { detectRelevantGaps } from './gapDetector.js';
  */
 export function createApp({ llmClient = callGeminiApi, enableRateLimit = true } = {}) {
   const app = express();
+  app.set('trust proxy', 1);
 
   const allowedOrigins = (process.env.ALLOWED_ORIGIN || 'http://localhost:5173')
     .split(',')
     .map((o) => o.trim())
     .filter(Boolean);
+
+  if (process.env.VERCEL_URL) {
+    allowedOrigins.push(`https://${process.env.VERCEL_URL}`);
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    allowedOrigins.push(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
+  }
 
   app.use(
     cors({

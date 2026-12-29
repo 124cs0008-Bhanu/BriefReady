@@ -25,7 +25,8 @@ import { DeliverablesChecklist } from './components/DeliverablesChecklist.jsx';
 import { ClarificationCentre } from './components/ClarificationCentre.jsx';
 
 const MAX_CHARS = 5000;
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8787';
+const API_BASE =
+  import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? 'http://localhost:8787' : '');
 
 async function copyTextToClipboard(text) {
   if (navigator.clipboard?.writeText) {
